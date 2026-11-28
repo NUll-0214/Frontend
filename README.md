@@ -1,9 +1,11 @@
-# 설명해봐 — 프론트엔드 (seolmyeong-frontend)
+# 넘겨줘 — 프론트엔드 (Frontend)
 
-학생이 낸 과제의 한 곳을 짚어 묻고, 학생은 말로 답하고, 교수는 근거를 보고 직접 판단하는 구술 확인 서비스 **설명해봐**의 교수·학생 화면입니다.
+자리를 옮기는 공무원에게 AI가 발령일까지 매일 몇 개씩 업무 문서를 짚어 묻고, 말로 답한 노하우를 후임자용 인수인계서로 만드는 서비스 **넘겨줘**의 전임자·후임자 화면입니다.
 
-- 공통 지침·설계 문서: [seolmyeong-docs](https://github.com/2026-VibeThon-AID/seolmyeong-docs)
-- API 서버: [seolmyeong-backend](https://github.com/2026-VibeThon-AID/seolmyeong-backend) (API 계약은 그쪽 `API.md`가 기준)
+> 지금 들어 있는 코드와 아래 실행·구조 설명은 이전 프로젝트 **설명해봐**에서 가져온 것입니다. 넘겨줘 기능은 Backend `API.md` §8(초안)과 docs의 `design/SPEC.md`를 기준으로 만들고 있습니다.
+
+- 공통 지침·기획서·SPEC: [docs](https://github.com/choiheesonghwang/docs)
+- API 서버: [Backend](https://github.com/choiheesonghwang/Backend) (API 계약은 그쪽 `API.md`가 기준)
 - 작업 규칙: [`CLAUDE.md`](./CLAUDE.md)
 
 ## 실행
@@ -11,17 +13,17 @@
 두 저장소를 같은 폴더에 나란히 받고, 백엔드를 먼저 띄웁니다.
 
 ```bash
-git clone https://github.com/2026-VibeThon-AID/seolmyeong-backend.git
-git clone https://github.com/2026-VibeThon-AID/seolmyeong-frontend.git
+git clone https://github.com/choiheesonghwang/Backend.git
+git clone https://github.com/choiheesonghwang/Frontend.git
 
-cd seolmyeong-backend
+cd Backend
 cp .env.example .env
 uv sync
 uv run uvicorn app.main:app --port 8000 --reload --reload-dir app
 ```
 
 ```bash
-cd seolmyeong-frontend
+cd Frontend
 pnpm install
 pnpm dev --port 5173
 ```
