@@ -190,4 +190,9 @@ export class HandoverApi {
       headers: handoverHeader(token),
     });
   }
+
+  /** 넘겨줘 문서 쪽 그림 URL. `<img>`는 헤더를 실을 수 없으므로 token을 쿼리 파라미터로 붙인다(§8-1). */
+  documentPageUrl(handoverId: string, documentId: string, page: number, token: string, w = 1600): string {
+    return `${this.baseUrl}/api/handovers/${enc(handoverId)}/documents/${enc(documentId)}/pages/${page}.png?w=${w}&token=${enc(token)}`;
+  }
 }

@@ -1,0 +1,54 @@
+/* 넘겨줘 문서 짚기 — AnchorHighlight */
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow-y: auto;
+  max-height: 60vh;
+  border-radius: 10px;
+  background: var(--gray-50);
+}
+
+/* 쪽 그림을 품는 상대 위치 박스 */
+.page {
+  position: relative;
+  flex-shrink: 0;
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--gray-100), 0 4px 16px -8px rgba(24, 32, 44, 0.3);
+  border-radius: 6px;
+  overflow: hidden;
+  line-height: 0;
+}
+
+.img {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* 앵커 상자: data-tone 속성이 --tone을 설정한다(global.css). */
+.box {
+  position: absolute;
+  border-radius: 3px;
+  box-shadow: 0 0 0 2.5px var(--tone, var(--blue));
+  background: var(--hl, rgba(46, 91, 255, 0.17));
+  pointer-events: none;
+  animation: popIn 0.2s ease both;
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.97); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* 짚은 문장 발췌 */
+.excerpt {
+  padding: 8px 12px;
+  margin: 0;
+  font-size: 13px;
+  color: var(--gray-600);
+  line-height: 1.6;
+  border-top: 1px solid var(--gray-100);
+}
