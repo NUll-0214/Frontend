@@ -1,6 +1,6 @@
 # 설명해봐 — 프론트엔드 지침 (AGENTS.md는 CLAUDE.md와 같은 내용이다. 고칠 때는 CLAUDE.md를 고치고 복사한다)
 
-> 원본: seolmyeong-docs/CLAUDE.md — 바꾸려면 원본부터 고치고 세 저장소에 같은 날 반영
+> 원본: [docs/CLAUDE.md](https://github.com/choiheesonghwang/docs/blob/main/CLAUDE.md) — 바꾸려면 원본부터 고치고 두 코드 저장소(Backend·Frontend)의 `CLAUDE.md`·`AGENTS.md`에 같은 날 반영
 
 ## 바꾸지 않는 원칙
 1. **AI는 판단하지 않는다.** 이해함·부분 이해·설명 못함은 AI의 *제안*이고 최종 판단은 교수. 화면 문구: "AI는 근거만 제시합니다. 최종 판단은 교수님이 합니다."
@@ -11,13 +11,13 @@
 6. **학생에게 위치 번호로 말하지 않는다.** 글·보고서·슬라이드·손풀이는 "표시한 표에서", "이 그래프에서". 화면이 그 자리를 짚어 보여 준다. (코드의 줄·함수 이름은 화면에 보이므로 예외)
 7. **모든 전공.** 시연·예시·문구가 코드부터 시작하지 않는다. 시연 과제: 간호·화학·경영·수학 손풀이·코드.
 8. **임팩트는 기능 추가가 아니라 핵심 흐름을 강하게 보여 주는 것.** 새 모드·새 개념(예: "학생이 가르치기")은 팀 합의 없이 넣지 않는다. 이전에 거부된 안: `design/_보관/`.
-9. **시간**: 본 질문 90초, 꼬리질문 60초, 손으로 답하기 20초. 질문이 뜨면 바로 녹음(읽는 시간 없음, 말 시작 시점은 기록만).
+9. **시간**: 본 질문 90초, 꼬리질문 60초, 손으로 답하기 20초. 면접관이 질문을 읽어 주고, 다 읽으면 바로 녹음(읽는 시간은 답하는 시간에서 빼지 않는다). 읽어 주기가 없거나 소리를 틀지 못하면 질문이 뜨는 순간 녹음. 말 시작 시점은 기록만.
 
-아래는 이 저장소(프론트엔드)에만 해당하는 규칙이다. API는 [seolmyeong-backend](https://github.com/2026-VibeThon-AID/seolmyeong-backend).
+아래는 이 저장소(프론트엔드)에만 해당하는 규칙이다. API는 [Backend](https://github.com/choiheesonghwang/Backend).
 
 ## 구조
 - React 19, TypeScript(strict, `noUncheckedIndexedAccess`), Vite, react-router, @tanstack/react-query, vitest. 별칭 `@/` = `src/`.
-- `src/domain/types.ts` — 백엔드 응답 모양 그대로(seolmyeong-backend의 `API.md`가 기준). 화면 전용 계산은 `src/domain/*.ts` 순수 함수 + 테스트.
+- `src/domain/types.ts` — 백엔드 응답 모양 그대로(Backend의 `API.md`가 기준). 화면 전용 계산은 `src/domain/*.ts` 순수 함수 + 테스트.
 - `src/services/api/` — `ExplainApi`(포트, 역할별 인터페이스) + `HttpExplainApi`(어댑터). 화면은 fetch를 직접 쓰지 않는다.
 - 교수 첫 화면(대시보드)의 집계(오늘 할 일·과목별 묶음·어려워한 기준·최근 제출)는 `src/domain/dashboard.ts` 순수 함수. 학교·학과·교수·학기는 `GET /api/profile`(윗줄 학교 칩도 같은 쿼리 `["profile"]`).
 - 응시 중 오류는 `features/exam/model/examErrors.ts`가 다음 할 일로 나눈다: 응시가 없음(끝 화면, 과제 링크로 다시 시작) / 연결 문제(녹음한 답 다시 보내기) / 녹음 문제(새로 녹음) / 그 밖(이어서 하기).
@@ -36,9 +36,9 @@
 - **커밋**: `<type>: <한국어 제목>` + 빈 줄 + 본문(무엇을·왜, `-` 목록). 타입은 `feat` `fix` `refactor` `docs` `test` `chore` `perf` `style`. 이모지(gitmoji)는 붙이지 않는다. 한 커밋 = 한 가지 변경. AI 도구 흔적(Co-Authored-By, "Generated with" 등)을 남기지 않는다.
 - **올리는 길**: 이 저장소는 담당자(양희승)가 정한 대로 브랜치·PR 없이 main에 바로 커밋·푸시한다(2026-11-26, 다른 저장소의 PR 규칙과 다르다). 푸시 전에 `git pull --rebase origin main`. 이미 올라간 커밋은 덮어쓰지 않고(강제 푸시 금지) 새 커밋으로 고친다.
 - **저장소 사이 API 규칙**: API·데이터 모양을 바꾸면 ① 백엔드 PR이 `API.md`를 먼저 고친다 → ② **프론트엔드 저장소에 이슈를 남긴다**(바뀐 요청·응답 예시와 백엔드 PR 링크) → ③ 프론트엔드 PR이 그 이슈를 닫으며 `src/domain/types.ts`를 고친다. 백엔드 응답 필드 이름이 기준.
-- **저장소 사이 요청은 이슈로**: 상대 영역에 필요한 것(새 필드, 응답 모양, 버그, 화면에서 필요한 동작)은 말이나 메신저로 끝내지 않고 **상대 저장소에 이슈**로 남긴다. 프론트엔드 → `seolmyeong-backend` 이슈, 백엔드 → `seolmyeong-frontend` 이슈. 이슈에는 무엇이·왜 필요한지, 원하는 모양(요청·응답 예시), 언제까지인지를 적고, 처리한 PR이 `Closes 조직/저장소#번호`로 닫는다. AI 도구로 작업할 때도 시작 전에 내 저장소의 열린 이슈를 먼저 읽는다.
+- **저장소 사이 요청은 이슈로**: 상대 영역에 필요한 것(새 필드, 응답 모양, 버그, 화면에서 필요한 동작)은 말이나 메신저로 끝내지 않고 **상대 저장소에 이슈**로 남긴다. 프론트엔드 → `Backend` 이슈, 백엔드 → `Frontend` 이슈. 이슈에는 무엇이·왜 필요한지, 원하는 모양(요청·응답 예시), 언제까지인지를 적고, 처리한 PR이 `Closes 조직/저장소#번호`로 닫는다. AI 도구로 작업할 때도 시작 전에 내 저장소의 열린 이슈를 먼저 읽는다.
 - **범위**: 시킨 일만 한다. 하는 김에 하는 정리·리팩터링은 하지 않는다. 다른 저장소(백엔드·문서)는 고치지 않고 이슈로 남긴다. 원칙·문구·API 모양·돈이 드는 일·패키지·이 지침과 하네스를 바꾸는 일은 사용자에게 먼저 묻는다.
 - **하네스**: 위 규칙 가운데 기계로 막을 수 있는 것은 `.claude/settings.json`의 훅(`.claude/hooks/`)과 깃 훅(`.githooks/`)이 막거나 사용자에게 묻는다. 훅이 막으면 돌아가는 길을 찾지 말고 이유를 사용자에게 말한다. 훅을 고친 뒤에는 `node .claude/hooks/guard.selftest.mjs`.
 - **검사**: `pnpm typecheck && pnpm test --run && pnpm build`. 화면을 바꿨으면 PC(1440)와 휴대폰(390) 화면을 직접 본다. 모두 통과해야 올린다.
-- 설계 문서(`design/…`)와 역할 분담은 [seolmyeong-docs](https://github.com/2026-VibeThon-AID/seolmyeong-docs)에 있다.
+- 설계 문서(`design/…`)와 역할 분담은 [docs](https://github.com/choiheesonghwang/docs)에 있다.
 - **문구**: 해요체, 짧게, 사용자가 이해하는 말로("세션" 대신 "응시"). 판정 색은 항상 글자·모양과 함께.
