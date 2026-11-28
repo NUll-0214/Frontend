@@ -4,8 +4,8 @@
 
 > 지금 들어 있는 코드와 아래 실행·구조 설명은 이전 프로젝트 **설명해봐**에서 가져온 것입니다. 넘겨줘 기능은 Backend `API.md` §8(초안)과 docs의 `design/SPEC.md`를 기준으로 만들고 있습니다.
 
-- 공통 지침·기획서·SPEC: [docs](https://github.com/choiheesonghwang/docs)
-- API 서버: [Backend](https://github.com/choiheesonghwang/Backend) (API 계약은 그쪽 `API.md`가 기준)
+- 공통 지침·기획서·SPEC: [docs](https://github.com/hackathon-202611-ai-kookjin-team/docs)
+- API 서버: [Backend](https://github.com/hackathon-202611-ai-kookjin-team/Backend) (API 계약은 그쪽 `API.md`가 기준)
 - 작업 규칙: [`CLAUDE.md`](./CLAUDE.md)
 
 ## 실행
@@ -13,8 +13,8 @@
 두 저장소를 같은 폴더에 나란히 받고, 백엔드를 먼저 띄웁니다.
 
 ```bash
-git clone https://github.com/choiheesonghwang/Backend.git
-git clone https://github.com/choiheesonghwang/Frontend.git
+git clone https://github.com/hackathon-202611-ai-kookjin-team/Backend.git
+git clone https://github.com/hackathon-202611-ai-kookjin-team/Frontend.git
 
 cd Backend
 cp .env.example .env

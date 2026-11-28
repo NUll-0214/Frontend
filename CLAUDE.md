@@ -1,9 +1,9 @@
 # 넘겨줘 — 프론트엔드 지침 (AGENTS.md는 CLAUDE.md와 같은 내용이다. 고칠 때는 CLAUDE.md를 고치고 복사한다)
 
-> 원본: [docs/CLAUDE.md](https://github.com/choiheesonghwang/docs/blob/main/CLAUDE.md) — 바꾸려면 원본부터 고치고 두 코드 저장소(Backend·Frontend)의 `CLAUDE.md`·`AGENTS.md`에 같은 날 반영
+> 원본: [docs/CLAUDE.md](https://github.com/hackathon-202611-ai-kookjin-team/docs/blob/main/CLAUDE.md) — 바꾸려면 원본부터 고치고 두 코드 저장소(Backend·Frontend)의 `CLAUDE.md`·`AGENTS.md`에 같은 날 반영
 
 ## 바꾸지 않는 원칙
-무엇을 만드는지는 [docs의 기획서](https://github.com/choiheesonghwang/docs/blob/main/design/넘겨줘_기획서.md)가 기준이다.
+무엇을 만드는지는 [docs의 기획서](https://github.com/hackathon-202611-ai-kookjin-team/docs/blob/main/design/넘겨줘_기획서.md)가 기준이다.
 
 1. **AI는 질문만 잘한다.** 전임자가 말하지 않은 노하우는 만들지 않는다. 화면 문구: "AI는 질문만 합니다. 노하우는 전임자의 것입니다."
 2. **모든 문장은 실제 답과 연결된다.** 인수인계서의 문장마다 근거가 된 답(답 ID·녹음 위치)을 붙인다. 전임자가 고친 문장은 "전임자 수정"으로 표시하고 원래 답과의 연결을 유지한다.
@@ -14,7 +14,7 @@
 7. **검사가 아니라 인터뷰.** 말투는 받아서 묻는다("그런 예외도 있었군요, 그때는…"). 꼬리질문은 방금 한 말을 인용해 질문당 최대 2회, 답이 "없어요"면 더 묻지 않는다.
 8. **일을 늘리지 않는다.** 원래 써야 하는 인수인계서를 짧게 만드는 서비스다. 기획서 4장의 "오늘" 범위를 먼저 끝내고, 새 기능·새 모드는 팀 합의 없이 넣지 않는다.
 
-아래는 이 저장소(프론트엔드)에만 해당하는 규칙이다. API는 [Backend](https://github.com/choiheesonghwang/Backend).
+아래는 이 저장소(프론트엔드)에만 해당하는 규칙이다. API는 [Backend](https://github.com/hackathon-202611-ai-kookjin-team/Backend).
 
 > 아래 구조·규칙 설명은 설명해봐에서 가져온 지금 코드 기준이다. 넘겨줘 기능을 만들면서 함께 고친다.
 
@@ -43,5 +43,5 @@
 - **범위**: 시킨 일만 한다. 하는 김에 하는 정리·리팩터링은 하지 않는다. 원칙·문구·API 모양·돈이 드는 일·패키지·이 지침과 하네스를 바꾸는 일은 사용자에게 먼저 묻는다.
 - **하네스**: 위 규칙 가운데 기계로 막을 수 있는 것은 `.claude/settings.json`의 훅(`.claude/hooks/`)과 깃 훅(`.githooks/`)이 막거나 사용자에게 묻는다. 훅이 막으면 돌아가는 길을 찾지 말고 이유를 사용자에게 말한다. 훅을 고친 뒤에는 `node .claude/hooks/guard.selftest.mjs`.
 - **검사**: `pnpm typecheck && pnpm test --run && pnpm build`. 화면을 바꿨으면 PC(1440)와 휴대폰(390) 화면을 직접 본다. 모두 통과해야 올린다.
-- 기획서(`design/넘겨줘_기획서.md`)와 역할 분담(`역할_분담.md`)은 [docs](https://github.com/choiheesonghwang/docs)에 있다.
+- 기획서(`design/넘겨줘_기획서.md`)와 역할 분담(`역할_분담.md`)은 [docs](https://github.com/hackathon-202611-ai-kookjin-team/docs)에 있다.
 - **문구**: 해요체, 짧게, 사용자가 이해하는 말로("세션" 대신 "응시"). 판정 색은 항상 글자·모양과 함께.
