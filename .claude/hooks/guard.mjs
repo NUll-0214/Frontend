@@ -6,16 +6,8 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 
-// 다른 저장소: choiheesonghwang/Backend·docs·.github. 이름이 흔한 낱말이라 넓게 찾지 않는다.
-// - gh 명령: "조직/저장소" 꼴만 본다(대소문자 무시, GitHub이 그렇게 받는다).
-// - 경로(cd·git -C 뒤): 폴더 이름이 정확히 Backend·docs·.github인 것만 본다.
-// - 파일 고치기: 이 저장소와 같은 폴더에 나란히 있는 저장소만 본다(judgeEdit).
-const OTHER_NAMES = ["Backend", "docs", ".github"];
-const OTHER_REPO = /\bchoiheesonghwang\/(?:Backend|docs|\.github)(?![\w.-])/i;
-const IN_OTHER_REPO = /(?:\bcd\s+|\s-C\s+|--git-dir[= ]|--work-tree[= ])["']?(?:\S*\/)?(?:Backend|docs|\.github)(?=[\/"'\s;&|)]|$)/;
-const GIT_WRITE = /\bgit\b.*\s(commit|push|add|apply|am|merge|rebase|reset|restore|checkout|switch|stash|cherry-pick|revert|rm|mv|tag)\b/;
+// 해커톤 동안은 누구나 Backend·docs도 고친다(CLAUDE.md "누구나 어느 저장소든 고친다"). 다른 저장소라서 막는 검사는 없다.
 const RM_TARGETS = /^(\/|~|\$HOME|\.\.?|\.git|src|\.claude|\.githooks)\/?$/;
-const OTHER_REPO_MSG = "다른 저장소(백엔드·문서)는 고치지 않는다. 필요한 것은 그 저장소에 이슈로 남긴다.";
 
 /** 명령이 아닌 글(heredoc 본문, 커밋·이슈 문장)은 검사에서 뺀다. */
 export function stripText(command) {
@@ -28,7 +20,6 @@ export function stripText(command) {
 export function judgeBash(command) {
   const whole = stripText(command);
   const parts = whole.split(/\|\||&&|[|;&\n]/).map((s) => s.trim());
-  const cdOther = IN_OTHER_REPO.test(whole);
   let worst = null;
   const hit = (v) => {
     if (v && (!worst || (v.decision === "deny" && worst.decision === "ask"))) worst = v;
@@ -55,14 +46,7 @@ export function judgeBash(command) {
       if (recursive && args.some((a) => RM_TARGETS.test(a.replace(/^["']|["']$/g, "")))) hit(deny("저장소·홈 폴더를 통째로 지우지 않는다."));
     }
 
-    // ── 다른 저장소: 고치지 않고 이슈로 ──
-    if (GIT_WRITE.test(c) && (cdOther || IN_OTHER_REPO.test(` ${c}`))) hit(deny(OTHER_REPO_MSG));
-    if (/\bgh\b/.test(c) && OTHER_REPO.test(c)) {
-      if (/\bgh\s+issue\s+(create|comment)\b/.test(c)) hit(ask("다른 저장소에 이슈·댓글을 올린다. 팀원에게 바로 보인다: 사용자에게 내용을 보여 주고 올린다."));
-      else if (/\bgh\s+(pr\s+(create|merge|close|edit|comment|review|ready|reopen)|issue\s+(close|edit|delete|reopen|lock|transfer|pin)|repo\s+(edit|delete|rename|archive)|release|workflow\s+run|secret|variable)\b/.test(c))
-        hit(deny(OTHER_REPO_MSG));
-      else if (/\bgh\s+api\b/.test(c) && /\s(-X|--method)\s*(POST|PUT|PATCH|DELETE)\b|\s(-f|-F|--field|--raw-field|--input)[\s=]/i.test(c)) hit(deny(OTHER_REPO_MSG));
-    }
+    // ── GitHub에서 되돌리기 어려운 것 ──
     if (/\bgh\s+repo\s+(delete|archive|rename)\b/.test(c) || /\bgh\s+repo\s+edit\b.*--visibility/.test(c)) hit(deny("저장소를 지우거나 공개 범위를 바꾸지 않는다."));
     if (/\bgh\s+api\b.*\s(-X|--method)\s*DELETE\b/i.test(c)) hit(ask("GitHub에서 무언가를 지운다."));
 
@@ -84,10 +68,7 @@ export function judgeEdit(filePath, root) {
   const abs = path.resolve(filePath);
   const rel = path.relative(root, abs);
   const inside = rel !== "" && !rel.startsWith("..") && !path.isAbsolute(rel);
-  if (!inside) {
-    const sibling = path.relative(path.dirname(path.resolve(root)), abs).split(path.sep);
-    return sibling[0] !== ".." && OTHER_NAMES.includes(sibling[0] ?? "") ? deny(OTHER_REPO_MSG) : null;
-  }
+  if (!inside) return null; // 이 저장소 밖(Backend·docs 등)은 검사하지 않는다
   const p = rel.split(path.sep).join("/");
   if (/^(\.claude\/(settings(\.local)?\.json|hooks\/)|\.githooks\/)/.test(p)) return ask("작업 세션을 붙잡는 설정(하네스)을 바꾼다.");
   if (/^(CLAUDE|AGENTS)\.md$/.test(p)) return ask("작업 지침을 바꾼다. 바꾸지 않는 원칙 8개는 docs 저장소의 CLAUDE.md가 원본이다.");

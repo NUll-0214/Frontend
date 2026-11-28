@@ -6,6 +6,6 @@ const lines = [];
 
 const hooks = enableGitHooks(root);
 if (hooks) lines.push(`깃 훅을 켰다(${hooks}): 커밋 문장 검사, main에 올리기 전 검사.`);
-lines.push("다른 저장소(백엔드·문서)는 고치지 않는다. 필요한 것은 사용자에게 보여 준 뒤 이슈로 남긴다.");
+lines.push("해커톤 동안 누구나 Frontend·Backend·docs 어디든 고친다. API를 바꾸면 Backend API.md → 백엔드 → 프론트 types.ts까지 한 번에 고친다.");
 
 process.stdout.write(JSON.stringify({ hookSpecificOutput: { hookEventName: "SessionStart", additionalContext: lines.join("\n") } }));

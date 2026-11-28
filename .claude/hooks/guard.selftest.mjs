@@ -36,17 +36,18 @@ const BASH = [
   ["ask", "git config core.hooksPath /dev/null"],
   ["deny", "rm -rf ~"],
   ["deny", "cd /tmp && rm -fr .git"],
-  // 다른 저장소
-  ["deny", "cd ../Backend && git add -A && git commit -m \"fix\""],
-  ["deny", "git -C /home/u/Backend push"],
-  ["deny", "git -C \"/home/u/docs\" commit -am x"],
-  ["deny", "cd ../.github && git add -A"],
-  ["ask", "gh issue create -R choiheesonghwang/Backend --title \"요청\" --body \"내용\""],
-  ["ask", "gh issue comment 3 -R choiheesonghwang/backend --body \"확인했어요\""],
-  ["deny", "gh pr create -R choiheesonghwang/Backend --title x --body y"],
-  ["deny", "gh issue close 3 -R choiheesonghwang/Backend"],
-  ["deny", "gh issue edit 1 -R choiheesonghwang/.github --title x"],
-  ["deny", "gh api -X PATCH repos/choiheesonghwang/docs/issues/1 -f state=closed"],
+  // 다른 저장소도 고칠 수 있다(해커톤). 강제 푸시처럼 되돌릴 수 없는 것만 막힌다
+  ["pass", "cd ../Backend && git add -A && git commit -m \"fix\""],
+  ["pass", "git -C /home/u/Backend push"],
+  ["deny", "git -C /home/u/Backend push --force"],
+  ["pass", "git -C \"/home/u/docs\" commit -am x"],
+  ["pass", "cd ../.github && git add -A"],
+  ["pass", "gh issue create -R choiheesonghwang/Backend --title \"요청\" --body \"내용\""],
+  ["pass", "gh issue comment 3 -R choiheesonghwang/backend --body \"확인했어요\""],
+  ["pass", "gh pr create -R choiheesonghwang/Backend --title x --body y"],
+  ["pass", "gh issue close 3 -R choiheesonghwang/Backend"],
+  ["pass", "gh issue edit 1 -R choiheesonghwang/.github --title x"],
+  ["pass", "gh api -X PATCH repos/choiheesonghwang/docs/issues/1 -f state=closed"],
   ["deny", "gh repo edit choiheesonghwang/Frontend --visibility public"],
   // 돈·팀 데이터
   ["ask", "curl -s -X POST http://100.104.217.76:8100/api/demo/seed"],
@@ -72,9 +73,9 @@ const EDIT = [
   ["ask", `${ROOT}/CLAUDE.md`],
   ["ask", `${ROOT}/.env.local`],
   ["ask", `${ROOT}/package.json`],
-  ["deny", "/work/Backend/app/main.py"],
-  ["deny", "/work/docs/CLAUDE.md"],
-  ["deny", "/work/.github/profile/README.md"],
+  ["pass", "/work/Backend/app/main.py"],
+  ["pass", "/work/docs/CLAUDE.md"],
+  ["pass", "/work/.github/profile/README.md"],
 ];
 
 let failed = 0;
