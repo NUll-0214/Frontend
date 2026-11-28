@@ -6,9 +6,13 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 
-const OTHER = "seolmyeong-(?:backend|docs)\\b|2026-VibeThon-AID/\\.github\\b";
-const OTHER_REPO = new RegExp(OTHER);
-const IN_OTHER_REPO = new RegExp(`(?:\\bcd\\s+|\\s-C\\s+|--git-dir[= ]|--work-tree[= ])["']?\\S*(?:${OTHER})`);
+// 다른 저장소: choiheesonghwang/Backend·docs·.github. 이름이 흔한 낱말이라 넓게 찾지 않는다.
+// - gh 명령: "조직/저장소" 꼴만 본다(대소문자 무시, GitHub이 그렇게 받는다).
+// - 경로(cd·git -C 뒤): 폴더 이름이 정확히 Backend·docs·.github인 것만 본다.
+// - 파일 고치기: 이 저장소와 같은 폴더에 나란히 있는 저장소만 본다(judgeEdit).
+const OTHER_NAMES = ["Backend", "docs", ".github"];
+const OTHER_REPO = /\bchoiheesonghwang\/(?:Backend|docs|\.github)(?![\w.-])/i;
+const IN_OTHER_REPO = /(?:\bcd\s+|\s-C\s+|--git-dir[= ]|--work-tree[= ])["']?(?:\S*\/)?(?:Backend|docs|\.github)(?=[\/"'\s;&|)]|$)/;
 const GIT_WRITE = /\bgit\b.*\s(commit|push|add|apply|am|merge|rebase|reset|restore|checkout|switch|stash|cherry-pick|revert|rm|mv|tag)\b/;
 const RM_TARGETS = /^(\/|~|\$HOME|\.\.?|\.git|src|\.claude|\.githooks)\/?$/;
 const OTHER_REPO_MSG = "다른 저장소(백엔드·문서)는 고치지 않는다. 필요한 것은 그 저장소에 이슈로 남긴다.";
@@ -80,10 +84,13 @@ export function judgeEdit(filePath, root) {
   const abs = path.resolve(filePath);
   const rel = path.relative(root, abs);
   const inside = rel !== "" && !rel.startsWith("..") && !path.isAbsolute(rel);
-  if (!inside) return OTHER_REPO.test(abs.split(path.sep).join("/")) ? deny(OTHER_REPO_MSG) : null;
+  if (!inside) {
+    const sibling = path.relative(path.dirname(path.resolve(root)), abs).split(path.sep);
+    return sibling[0] !== ".." && OTHER_NAMES.includes(sibling[0] ?? "") ? deny(OTHER_REPO_MSG) : null;
+  }
   const p = rel.split(path.sep).join("/");
   if (/^(\.claude\/(settings(\.local)?\.json|hooks\/)|\.githooks\/)/.test(p)) return ask("작업 세션을 붙잡는 설정(하네스)을 바꾼다.");
-  if (/^(CLAUDE|AGENTS)\.md$/.test(p)) return ask("작업 지침을 바꾼다. 바꾸지 않는 원칙 9개는 seolmyeong-docs가 원본이다.");
+  if (/^(CLAUDE|AGENTS)\.md$/.test(p)) return ask("작업 지침을 바꾼다. 바꾸지 않는 원칙 8개는 docs 저장소의 CLAUDE.md가 원본이다.");
   if (/^\.env(\..+)?$/.test(p) && p !== ".env.example") return ask("이 PC의 환경 변수 파일을 바꾼다.");
   if (/^(package\.json|pnpm-lock\.yaml|pnpm-workspace\.yaml)$/.test(p)) return ask("패키지 구성을 바꾼다.");
   return null;
