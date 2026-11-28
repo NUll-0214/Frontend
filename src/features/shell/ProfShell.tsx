@@ -75,8 +75,6 @@ export function ProfShell() {
     const ids = new Set(list.map((x) => x.id));
     return rows.filter((row) => row.assignment_id !== null && ids.has(row.assignment_id));
   }, [rows, list]);
-  const tried = useMemo(() => rows.filter((row) => row.assignment_id === null).length, [rows]);
-
   /** 첫 화면의 주소: 정렬은 들고 가고, 거르기·검색은 그 과제의 처음 모습으로 지운다. */
   const deskHref = (changes: { a?: string | null; term?: string | null; f?: string | null }) => {
     const next = new URLSearchParams();
@@ -158,12 +156,13 @@ export function ProfShell() {
     onCourse: (course) => navigate(courseHref(course)),
     openCourse: pathname.startsWith("/courses/") ? (params.name ?? null) : null,
   };
+  const triedRows = useMemo(() => rows.filter((row) => row.assignment_id === null), [rows]);
   const test: AppShellTest = {
     onSeed: () => seed.mutate(),
     seeding: seed.isPending,
     error: seed.isError ? "예시 데이터를 채우지 못했어요. 서버가 켜져 있는지 확인한 뒤 다시 눌러 주세요." : null,
-    startHref: null,
-    tried: null,
+    startHref: "/new",
+    tried: triedRows.length > 0 ? { count: triedRows.length, href: "/sessions" } : null,
   };
 
   return (
