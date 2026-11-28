@@ -1,0 +1,156 @@
+/* 시안 C "면접 대화" 토큰. 판정 색은 항상 글자·모양과 함께 쓴다. */
+:root {
+  --bg: #ffffff;
+  --gray-25: #fbfcfd;
+  --gray-50: #f4f6f9;
+  --gray-100: #ebeef3;
+  --gray-200: #dce1e8;
+  --gray-400: #9aa3b0;
+  --gray-600: #5f6876;
+  --text: #18202c;
+  /* 종이가 놓이는 책상 */
+  --desk: #e9edf3;
+
+  --blue: #2e5bff;
+  --blue-600: #1f45d6;
+  --blue-50: #edf2ff;
+  --blue-100: #d9e3ff;
+
+  --ok: #0e9f6e;
+  --ok-50: #e6f7f0;
+  --part: #c46a00;
+  --part-50: #fff3e2;
+  --no: #e5484d;
+  --no-50: #fdecec;
+
+  --code-bg: #121b28;
+  --code-text: #a8b4c7;
+  --code-num: #4e5b70;
+
+  --r-card: 18px;
+  --r-control: 16px;
+  --r-chip: 8px;
+
+  --shadow-card: 0 0 0 1px var(--gray-100);
+  --shadow-float: 0 20px 50px -24px rgba(24, 32, 44, 0.35);
+
+  --sans: "SUIT Variable", "SUIT", -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --mono: "Fira Code", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* 표시의 색: 종이의 형광펜·깃발과 판단 버튼이 같은 색을 나눠 쓴다. */
+[data-tone] {
+  --tone: var(--gray-600);
+  --tone-50: var(--gray-100);
+  --hl: rgba(24, 32, 44, 0.075);
+}
+[data-tone="ask"] {
+  --tone: var(--blue);
+  --tone-50: var(--blue-50);
+  --hl: rgba(46, 91, 255, 0.17);
+}
+[data-tone="understood"] {
+  --tone: var(--ok);
+  --tone-50: var(--ok-50);
+  --hl: rgba(14, 159, 110, 0.19);
+}
+[data-tone="partial"] {
+  --tone: var(--part);
+  --tone-50: var(--part-50);
+  --hl: rgba(236, 152, 28, 0.27);
+}
+[data-tone="not_explained"] {
+  --tone: var(--no);
+  --tone-50: var(--no-50);
+  --hl: rgba(229, 72, 77, 0.15);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* 시험 화면의 질문·코드는 선택·복사되지 않게 한다. */
+.no-copy {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .hide-phone {
+    display: none;
+  }
+  kbd {
+    display: none;
+  }
+}

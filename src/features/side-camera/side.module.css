@@ -1,0 +1,128 @@
+.page {
+  min-height: 100%;
+  display: grid;
+  place-items: center;
+  padding: 32px 22px calc(32px + env(safe-area-inset-bottom));
+}
+.intro {
+  width: 100%;
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.kicker {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--gray-600);
+}
+.h1 {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.4;
+}
+.steps {
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 15px;
+}
+.small {
+  font-size: 13px;
+  color: var(--gray-600);
+}
+.err {
+  background: var(--no-50);
+  color: #a3262b;
+  border-radius: 14px;
+  padding: 12px 14px;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.live {
+  position: fixed;
+  inset: 0;
+  background: #0e141d;
+  color: #fff;
+  overflow: hidden;
+}
+.video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.frame {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 22%;
+  bottom: 30%;
+  border: 3px dashed #7cf0b8;
+  border-radius: 16px;
+  pointer-events: none;
+}
+.top {
+  position: absolute;
+  top: calc(14px + env(safe-area-inset-top));
+  left: 14px;
+  right: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(14, 20, 29, 0.66);
+  backdrop-filter: blur(8px);
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #7cf0b8;
+  box-shadow: 0 0 0 3px rgba(124, 240, 184, 0.25);
+  animation: pulse 2s infinite;
+}
+.dotOff {
+  background: #ffb547;
+  box-shadow: 0 0 0 3px rgba(255, 181, 71, 0.25);
+}
+@keyframes pulse {
+  50% {
+    opacity: 0.4;
+  }
+}
+.bottom {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: calc(18px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.checks {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.checks li {
+  background: rgba(14, 20, 29, 0.66);
+  backdrop-filter: blur(8px);
+  border-radius: 12px;
+  padding: 9px 12px;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+.status {
+  text-align: center;
+  font-size: 12.5px;
+  color: #b8c4d6;
+}

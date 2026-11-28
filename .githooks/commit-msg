@@ -1,0 +1,16 @@
+#!/bin/sh
+# 커밋 문장 규칙(CLAUDE.md "작업 규칙 → 커밋"): `<type>: <한국어 제목>`, AI 도구 흔적 없음.
+msg="$1"
+first=$(sed -n '1p' "$msg")
+case "$first" in
+  "Merge "* | "Revert "* | "fixup! "* | "squash! "*) exit 0 ;;
+esac
+if ! printf '%s\n' "$first" | grep -Eq '^(feat|fix|refactor|docs|test|chore|perf|style): .+'; then
+  echo "커밋 제목은 '<type>: <한국어 제목>' 이에요. type: feat fix refactor docs test chore perf style" >&2
+  echo "  지금: $first" >&2
+  exit 1
+fi
+if grep -v '^#' "$msg" | grep -Eiq 'co-authored-by:|generated with|🤖'; then
+  echo "커밋 문장에 AI 도구 흔적(Co-Authored-By, Generated with 등)을 남기지 않아요." >&2
+  exit 1
+fi

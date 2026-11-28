@@ -1,0 +1,532 @@
+/* 기준별로 나란히 보기. 색은 global.css 토큰만, 판정 색은 data-tone(--tone · --tone-50)으로 받는다. */
+.page {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+}
+.body {
+  padding: 24px 28px 48px;
+  min-width: 0;
+}
+.sub {
+  margin: 0;
+  color: var(--gray-600);
+  font-size: 14px;
+}
+.h1 {
+  margin: 4px 0 0;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+/* ── 윗줄: 이전·다음 기준 ── */
+.topKeys {
+  display: flex;
+  gap: 4px;
+}
+.topKey {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: var(--gray-600);
+  font-size: 13.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.topKey:hover:not(:disabled) {
+  background: var(--gray-50);
+  color: var(--text);
+}
+.topKey:disabled {
+  opacity: 0.4;
+}
+
+/* ── 기준 고르기 ── */
+.tabs {
+  display: flex;
+  gap: 8px;
+  margin-top: 18px;
+}
+.tab {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  gap: 11px;
+  align-items: flex-start;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--gray-50);
+  color: var(--text);
+  text-decoration: none;
+}
+.tab:hover {
+  background: var(--gray-100);
+}
+.tabOn,
+.tabOn:hover {
+  background: #fff;
+  box-shadow: inset 0 0 0 2px var(--blue);
+}
+.tabNo {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  background: #fff;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 13px;
+}
+.tabOn .tabNo {
+  background: var(--blue);
+  color: #fff;
+}
+.tabText {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.tabTitle {
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.tabMeta {
+  font-size: 12px;
+  color: var(--gray-600);
+  margin-top: 3px;
+}
+
+/* ── 물은 것 ── */
+.ask {
+  margin-top: 14px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: var(--gray-25);
+  box-shadow: var(--shadow-card);
+  font-size: 13.5px;
+  color: var(--gray-600);
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+}
+.ask b {
+  color: var(--text);
+  white-space: nowrap;
+}
+.askText {
+  min-width: 0;
+}
+.keys {
+  margin-left: auto;
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  white-space: nowrap;
+  font-size: 12px;
+}
+.aiNote {
+  margin: 8px 2px 0;
+  font-size: 12.5px;
+  color: var(--gray-600);
+}
+.alert {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 8px 8px 14px;
+  border-radius: 12px;
+  background: var(--no-50);
+  color: var(--no);
+  font-weight: 700;
+  font-size: 14px;
+}
+.alert > span {
+  flex: 1;
+}
+
+/* ── 세 줄 ── */
+.lanes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 12px;
+  align-items: start;
+}
+.lane {
+  background: var(--gray-50);
+  border-radius: 20px;
+  padding: 6px;
+  min-width: 0;
+  transition: box-shadow 0.15s var(--ease);
+}
+.laneDrop {
+  box-shadow: inset 0 0 0 2px var(--tone);
+  background: var(--tone-50);
+}
+.laneHead {
+  padding: 12px 12px 10px;
+}
+.laneRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  min-height: 38px;
+}
+.laneLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  color: var(--tone);
+  white-space: nowrap;
+}
+.laneCount {
+  color: var(--gray-600);
+  font-weight: 700;
+}
+.bulk {
+  margin-left: auto;
+  height: 32px;
+  padding: 0 12px;
+  font-size: 13px;
+}
+.level {
+  margin: 5px 0 0;
+  font-size: 12.5px;
+  color: var(--gray-600);
+  line-height: 1.45;
+}
+.laneEmpty {
+  margin: 0;
+  padding: 18px 12px 22px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--gray-400);
+}
+.confirm {
+  margin-top: 10px;
+  padding: 12px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--gray-200), var(--shadow-float);
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+.confirm p {
+  margin: 0;
+}
+.confirmRow {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+/* ── 답 카드 ── */
+.card {
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: var(--shadow-card);
+  padding: 12px 14px;
+  margin-top: 6px;
+  cursor: pointer;
+  outline: none;
+}
+.card:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+.cardOn {
+  box-shadow: 0 0 0 2px var(--blue), var(--shadow-float);
+  cursor: default;
+}
+.card[data-arrived] {
+  animation: arrive 0.42s var(--ease);
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.card[draggable="true"]:active {
+  cursor: grabbing;
+}
+.cardHead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.name {
+  font-weight: 800;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ai,
+.done {
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--gray-400);
+}
+.done {
+  color: var(--tone);
+  font-weight: 700;
+}
+.summary {
+  margin: 4px 0 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+.quote {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--gray-600);
+  line-height: 1.45;
+}
+.dur {
+  color: var(--gray-400);
+  font-variant-numeric: tabular-nums;
+}
+.play {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  margin-top: -2px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--gray-50);
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+.play::after {
+  content: "";
+  border-left: 7px solid var(--text);
+  border-top: 4.5px solid transparent;
+  border-bottom: 4.5px solid transparent;
+  margin-left: 2px;
+}
+.play:hover {
+  background: var(--gray-100);
+}
+.playOn {
+  background: var(--blue-50);
+}
+.playOn::after {
+  width: 8px;
+  height: 9px;
+  margin: 0;
+  border: 0;
+  border-left: 2.5px solid var(--blue);
+  border-right: 2.5px solid var(--blue);
+}
+.chips {
+  list-style: none;
+  margin: 9px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.chipOk,
+.chipMiss {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--gray-50);
+  color: var(--gray-600);
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.chipOk::before {
+  content: "✓ ";
+  color: var(--ok);
+  font-weight: 800;
+}
+.chipMiss::before {
+  content: "✕ ";
+  color: var(--no);
+  font-weight: 800;
+}
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.look {
+  margin: 9px 0 0;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--part);
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.look::before {
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--part);
+}
+
+/* ── 고른 카드의 판단 줄 ── */
+.judge {
+  margin-top: 11px;
+  padding-top: 11px;
+  border-top: 1px solid var(--gray-100);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.judgeRow {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.j {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 34px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--gray-50);
+  color: var(--tone);
+  font-size: 13px;
+  font-weight: 700;
+}
+.j:hover {
+  background: var(--tone-50);
+}
+.jCur {
+  background: var(--tone-50);
+  box-shadow: inset 0 0 0 1.5px var(--tone);
+}
+.adjLabel {
+  font-size: 12px;
+  color: var(--gray-600);
+  white-space: nowrap;
+}
+.adj {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--gray-50);
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.adj:disabled {
+  opacity: 1;
+}
+.adjOn {
+  background: var(--blue-50);
+  box-shadow: inset 0 0 0 1.5px var(--blue);
+}
+.open {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--gray-600);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.open:hover {
+  color: var(--text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card[data-arrived] {
+    animation: none;
+  }
+  .lane {
+    transition: none;
+  }
+}
+
+@media (max-width: 1100px) {
+  .keys {
+    display: none;
+  }
+}
+@media (max-width: 900px) {
+  .lanes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tabs {
+    flex-direction: column;
+  }
+}
+@media (max-width: 640px) {
+  .body {
+    padding: 16px 16px 40px;
+  }
+  .h1 {
+    font-size: 22px;
+  }
+  .topKey {
+    padding: 0 6px;
+  }
+  .topKey kbd {
+    display: none;
+  }
+  .judgeRow {
+    flex-wrap: wrap;
+  }
+  .j {
+    font-size: 12.5px;
+  }
+  .j kbd {
+    display: none;
+  }
+  .open {
+    margin-left: 0;
+  }
+}

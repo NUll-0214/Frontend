@@ -1,0 +1,489 @@
+/* 수업 화면(주차별 이해 추이 · 눈여겨볼 학생 · 수업 노트). 색·글꼴은 global.css 토큰만 쓴다.
+   판정 색은 data-tone(understood/partial/not_explained)이 주는 --tone으로, 늘 글자·막대 모양과 함께 간다. */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  padding: 16px 16px 48px;
+}
+.lead {
+  font-size: 14px;
+  color: var(--gray-600);
+}
+.sub {
+  margin-top: 2px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--gray-600);
+}
+
+/* ── 카드 ── */
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 20px 22px;
+  border: 1px solid var(--gray-200);
+  border-radius: var(--r-card);
+  background: var(--bg);
+}
+.cardHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+}
+.cardHead h2 {
+  flex: 1 1 auto;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.cardHead h3 {
+  flex: 1 1 auto;
+  font-size: 15px;
+  font-weight: 750;
+}
+.headNote {
+  font-size: 12.5px;
+  color: var(--gray-600);
+}
+.legend {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+.legend > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--tone);
+}
+.empty {
+  margin-top: 12px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--gray-600);
+}
+.caption {
+  margin-top: 12px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--gray-600);
+}
+
+/* ── 주차별 이해 추이: 과제마다 세로 막대 하나 ── */
+.trendScroll {
+  margin-top: 16px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+}
+.trend {
+  display: grid;
+  justify-content: space-around;
+  gap: 8px;
+  padding: 0;
+  list-style: none;
+  border-bottom: 0;
+}
+.col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 4px 8px;
+  border-radius: 12px;
+  color: var(--gray-600);
+  text-decoration: none;
+  transition: background 0.15s var(--ease);
+}
+.col:hover {
+  background: var(--gray-50);
+}
+.col:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 0;
+}
+.bar {
+  display: block;
+  width: 100%;
+  max-width: 64px;
+  height: auto;
+  margin-bottom: 8px;
+}
+.seg {
+  fill: var(--tone);
+  fill-opacity: 0.5;
+}
+.col[data-latest] .seg {
+  fill-opacity: 1;
+}
+.segText {
+  font-size: 12px;
+  font-weight: 800;
+  fill: var(--bg);
+}
+.barEmpty {
+  fill: none;
+  stroke: var(--gray-200);
+  stroke-dasharray: 5 5;
+}
+.barEmptyText {
+  font-size: 11px;
+  fill: var(--gray-400);
+}
+.colTitle {
+  display: -webkit-box;
+  max-width: 100%;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  text-align: center;
+  line-height: 1.35;
+  word-break: keep-all;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+.col[data-latest] .colTitle {
+  font-weight: 800;
+  color: var(--text);
+}
+.colDate {
+  font-size: 11.5px;
+  color: var(--gray-400);
+}
+
+/* ── 눈여겨볼 학생 ── */
+.watchList {
+  margin-top: 6px;
+  padding: 0;
+  list-style: none;
+}
+.watch {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  font-size: 14px;
+}
+.watch + .watch {
+  border-top: 1px solid var(--gray-100);
+}
+.watchName {
+  font-weight: 800;
+}
+.watchFact {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--gray-600);
+  word-break: keep-all;
+}
+.flow {
+  font-variant-numeric: tabular-nums;
+}
+.spark {
+  display: block;
+  color: var(--tone);
+}
+.spark polyline {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.spark circle {
+  fill: currentColor;
+}
+.sparkSlot {
+  width: 112px;
+}
+
+/* ── 수업 노트 ── */
+.notesSec {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 16px;
+}
+.secHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+}
+.secHead h2 {
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.notesGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+.noteList {
+  margin-top: 4px;
+  padding: 0;
+  list-style: none;
+}
+.note {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 14px 0;
+}
+.note + .note {
+  border-top: 1px solid var(--gray-100);
+}
+.noteBody {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.noteText {
+  font-weight: 700;
+  line-height: 1.45;
+  word-break: keep-all;
+}
+.noteMeta {
+  margin-top: 3px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--gray-600);
+}
+.checks {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 0;
+  list-style: none;
+}
+.check {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.checkText {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--text);
+}
+.checkTitle {
+  color: var(--gray-600);
+}
+/* 가는 막대: 낱말이 나온 학생의 비율(판정이 아니라 낱말 찾기라 판정 색을 쓰지 않는다) */
+.meter {
+  display: block;
+  width: min(100%, 220px);
+  height: 4px;
+  border-radius: 99px;
+  background: var(--gray-100);
+  overflow: hidden;
+}
+.meter i {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  background: var(--blue);
+}
+.textBtn {
+  flex: none;
+  padding: 4px 8px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--gray-600);
+  transition:
+    background 0.15s var(--ease),
+    color 0.15s var(--ease);
+}
+.textBtn:hover {
+  background: var(--gray-50);
+  color: var(--no);
+}
+
+/* 더하기: 접힌 점선 줄 → 펼친 폼 */
+.addBtn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  margin-top: 8px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1.5px dashed var(--gray-200);
+  font-size: 13.5px;
+  color: var(--gray-600);
+  text-align: left;
+  transition:
+    border-color 0.15s var(--ease),
+    color 0.15s var(--ease);
+}
+.addBtn:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+.addForm {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 8px;
+  padding: 14px;
+  border-radius: 12px;
+  background: var(--gray-25);
+  box-shadow: inset 0 0 0 1px var(--gray-100);
+}
+.formField {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--gray-600);
+}
+.formField input {
+  height: 40px;
+  min-width: 0;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid var(--gray-200);
+  background: var(--bg);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+.formField input:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 0;
+}
+.formActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+}
+.inlineError {
+  margin-top: 8px;
+  margin-right: auto;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--no);
+}
+.formActions .inlineError {
+  margin-top: 0;
+}
+
+/* 자주 막힌 곳의 체크: 없음 → 다음 수업에서 다루기(파랑) → 다뤘어요(초록) → 없음. 색과 함께 글자·체크 모양이 바뀐다. */
+.tick {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 9px;
+  background: var(--gray-50);
+  color: var(--gray-600);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition:
+    background 0.15s var(--ease),
+    color 0.15s var(--ease);
+}
+.tick[data-plan="next"] {
+  background: var(--blue-50);
+  color: var(--blue-600);
+}
+.tick[data-plan="done"] {
+  background: var(--ok-50);
+  color: var(--ok);
+}
+.tick:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 1px;
+}
+.tickBox {
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 1.5px currentColor;
+}
+.tick[data-plan="next"] .tickBox,
+.tick[data-plan="done"] .tickBox {
+  background: currentColor;
+  box-shadow: none;
+}
+.tickBox svg {
+  width: 12px;
+  height: 12px;
+  color: var(--bg);
+}
+
+/* ── 불러오지 못함: 한 줄 + 다시 시도 ── */
+.failed {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  padding: 18px 20px;
+  border-radius: var(--r-card);
+  border: 1px solid var(--gray-200);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+@media (max-width: 1100px) {
+  .grid,
+  .notesGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 560px) {
+  .card {
+    padding: 16px;
+  }
+  .watch {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 2px 10px;
+  }
+  .watchName {
+    grid-column: 1;
+  }
+  .watchFact {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .spark,
+  .sparkSlot {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+  .note {
+    flex-wrap: wrap;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .col,
+  .textBtn,
+  .addBtn,
+  .tick {
+    transition: none;
+  }
+}

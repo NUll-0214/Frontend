@@ -1,0 +1,165 @@
+/* 교수 정보 고치기 창. 색·글꼴은 global.css 토큰만 쓴다. */
+
+.layer {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: 24px 16px;
+}
+.scrim {
+  position: absolute;
+  inset: 0;
+  /* --text(#18202c)를 옅게: 서랍의 가림막과 같은 색 */
+  background: rgba(24, 32, 44, 0.38);
+  animation: fadeIn 0.2s var(--ease);
+}
+/* 설정 창: 화면 가운데에 뜨는 큰 창(머리 · 묶음별 내용 · 아래 행동 줄) */
+.dialog {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(640px, 100%);
+  max-height: min(680px, 100%);
+  border-radius: 16px;
+  background: var(--bg);
+  box-shadow:
+    0 0 0 1px var(--gray-200),
+    var(--shadow-float);
+  overflow: hidden;
+  animation: pop 0.22s var(--ease);
+}
+.dialogHead {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 20px 14px 24px;
+  border-bottom: 1px solid var(--gray-100);
+}
+.dialogHead h2 {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.dialogClose {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  color: var(--gray-600);
+  transition:
+    background 0.15s var(--ease),
+    color 0.15s var(--ease);
+}
+.dialogClose:hover {
+  background: var(--gray-50);
+  color: var(--text);
+}
+.dialogBody {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 4px 24px;
+}
+.group {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: 20px;
+  padding: 20px 0;
+}
+.group + .group {
+  border-top: 1px solid var(--gray-100);
+}
+.groupHead h3 {
+  font-size: 14.5px;
+  font-weight: 750;
+}
+.groupHead p {
+  margin-top: 4px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--gray-600);
+  word-break: keep-all;
+}
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--gray-600);
+}
+.field input {
+  height: 40px;
+  min-width: 0;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid var(--gray-200);
+  background: var(--bg);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  transition: border-color 0.15s var(--ease);
+}
+.field input:hover {
+  border-color: var(--gray-400);
+}
+.field input:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 0;
+}
+.formActions {
+  flex: none;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 20px 16px 24px;
+  border-top: 1px solid var(--gray-100);
+  background: var(--gray-25);
+}
+.inlineError {
+  margin-right: auto;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--no);
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+@media (max-width: 560px) {
+  .group {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scrim,
+  .dialog {
+    animation: none;
+  }
+}

@@ -1,0 +1,1479 @@
+.page {
+  min-height: 100%;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+}
+.wrap {
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 30px 32px 64px;
+}
+.headRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  margin-bottom: 26px;
+  flex-wrap: wrap;
+}
+.h1 {
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.25;
+}
+.sub {
+  font-size: 13.5px;
+  color: var(--gray-600);
+  margin-top: 2px;
+}
+.actionsRow {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+/* 필터 */
+.seg {
+  display: inline-flex;
+  background: var(--gray-50);
+  border-radius: 12px;
+  padding: 3px;
+}
+.seg button {
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--gray-600);
+}
+.seg button[aria-pressed="true"] {
+  background: #fff;
+  color: var(--text);
+  box-shadow: 0 1px 3px rgba(24, 32, 44, 0.12);
+}
+
+/* 학생 × 질문 표 */
+.legend2 {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+  font-size: 12.5px;
+  color: var(--gray-600);
+}
+.legend2 .v {
+  height: 22px;
+  padding: 0 7px;
+  font-size: 11.5px;
+}
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.table th {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--gray-600);
+  text-align: left;
+  padding: 0 14px 10px;
+  border-bottom: 1px solid var(--gray-200);
+  white-space: nowrap;
+}
+.table th:last-child,
+.table td:last-child {
+  text-align: right;
+}
+.table td {
+  padding: 10px 14px;
+  height: 86px;
+  font-size: 14.5px;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--gray-100);
+  transition: background 0.12s var(--ease);
+}
+.rowOpen {
+  cursor: pointer;
+}
+.rowOpen:hover td,
+.rowOpen:focus-within td {
+  background: var(--blue-50);
+}
+.rowCheck td:first-child {
+  box-shadow: inset 3px 0 0 var(--part);
+}
+.who {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+.who a,
+.who b {
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+.who small {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--gray-600);
+}
+.who .whoCheck {
+  font-weight: 800;
+  color: var(--part);
+}
+.paperCell {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 14px;
+  color: var(--gray-600);
+}
+.count {
+  font-size: 14px;
+  color: var(--gray-400);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.count b {
+  font-weight: 800;
+  color: var(--text);
+}
+/* 판단 표시: AI 제안은 옅게, 교수 판단은 진하게 */
+.v {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 8px;
+  background: var(--tone-50);
+  color: var(--tone);
+  font-size: 13px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.v i {
+  font-style: normal;
+}
+.vMine {
+  background: var(--tone);
+  color: #fff;
+}
+.muted {
+  color: var(--gray-600);
+  font-size: 13px;
+}
+.empty {
+  border-radius: var(--r-card);
+  background: var(--gray-50);
+  padding: 48px 24px;
+  text-align: center;
+}
+.empty h2 {
+  font-size: 19px;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+.empty p {
+  color: var(--gray-600);
+  margin-bottom: 18px;
+}
+
+/* ── 심사 화면: 왼쪽은 학생이 낸 종이, 오른쪽은 질문 하나(무엇을 물었나 → 학생이 뭐라 했나 → 내 기준의 어느 수준인가) ── */
+.pageFixed {
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+}
+.review {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  /* 들어오는 16px 움직임이 가로 스크롤을 만들지 않게(스크롤 상자를 만들지 않는 clip) */
+  overflow-x: clip;
+}
+
+/* 학생을 넘긴 순간: 다음(J)은 오른쪽에서, 이전(K)은 왼쪽에서 16px 밀려 들어온다. 종이와 판단 영역이 같은 방향으로.
+   이때 처음 열린 질문은 제자리 나타나기를 겹쳐 쓰지 않는다(data-still). 0.65초 뒤 data-enter="none"으로 돌아간다. */
+.review[data-enter="next"] > *,
+.review[data-enter="prev"] > * {
+  animation: 0.14s var(--ease) backwards;
+}
+.review[data-enter="next"] > * {
+  animation-name: enterNext;
+}
+.review[data-enter="prev"] > * {
+  animation-name: enterPrev;
+}
+@keyframes enterNext {
+  from {
+    opacity: 0.35;
+    transform: translateX(16px);
+  }
+}
+@keyframes enterPrev {
+  from {
+    opacity: 0.35;
+    transform: translateX(-16px);
+  }
+}
+.qSwap[data-still],
+.partScroll[data-still] {
+  animation: none;
+}
+/* 바뀐 순간이 보이게: 학생 이름 줄에 옅은 파란 바탕이 깔렸다 사라진다(0.6초). */
+.review[data-enter="next"] .student,
+.review[data-enter="prev"] .student {
+  animation: arrived 0.6s ease-out;
+}
+@keyframes arrived {
+  0%,
+  35% {
+    background: var(--blue-50);
+    box-shadow: 0 0 0 6px var(--blue-50);
+  }
+  100% {
+    background: transparent;
+    box-shadow: 0 0 0 6px transparent;
+  }
+}
+.reviewWide {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(520px, 42vw, 620px);
+}
+.review .reviewPaper {
+  min-height: 0;
+  height: 100%;
+  padding: 30px calc(28px + var(--flag-w)) 40vh 30px;
+  gap: 22px;
+  background: var(--desk);
+  --sheet-max: 680px;
+  --para-size: 15.5px;
+  --title-size: 20px;
+  --code-size: 13.5px;
+  --pad: 46px;
+}
+.review .reviewPaper[data-material="code"] {
+  padding-top: 0;
+}
+/* 쪽 그림이 아직 안 왔으면 종이 크기의 빈 자리(흰 종이)만 두고, 오면 0.15초에 나타난다. */
+.review .reviewPaper [data-page] img {
+  transition: opacity 0.15s var(--ease);
+}
+.review .reviewPaper [data-page] img[data-loading] {
+  opacity: 0;
+}
+
+/* 헤더의 학생 넘기기: K ‹ 이하은 · 3 / 22 · 정민재 › J */
+.pager {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.pager .pagerBtn {
+  gap: 6px;
+  padding: 0 10px;
+  min-width: 0;
+}
+.pagerName {
+  display: inline-block;
+  max-width: 6em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pagerArrow {
+  display: inline-flex;
+  color: var(--gray-600);
+}
+.pagerArrow[data-dir="prev"] {
+  transform: scaleX(-1);
+}
+.pager .pagerBtn[aria-disabled="true"] {
+  cursor: default;
+  background: var(--gray-50);
+  transform: none;
+}
+.pager .pagerBtn[aria-disabled="true"] .pagerName,
+.pager .pagerBtn[aria-disabled="true"] .pagerArrow {
+  color: var(--gray-400);
+}
+/* 끝 알림: 누른 쪽 버튼 바로 아래에 1.5초 */
+.pagerEdge {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 30;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--text);
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(-2px);
+  transition:
+    opacity 0.12s var(--ease),
+    transform 0.12s var(--ease);
+}
+.pagerEdge[data-dir="prev"] {
+  right: auto;
+  left: 0;
+}
+.pagerEdge[data-on] {
+  opacity: 1;
+  transform: none;
+}
+.pagerPos {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gray-600);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  padding: 0 2px;
+}
+.pagerPos b {
+  font-weight: 800;
+  color: var(--text);
+}
+@media (max-width: 640px) {
+  .pagerName {
+    display: none;
+  }
+  .pager .pagerBtn {
+    width: 38px;
+    padding: 0;
+  }
+  .pagerArrow {
+    color: var(--text);
+  }
+  .pagerArrow svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+/* 다음 학생을 받는 중: 헤더 바로 아래 2px 진행 줄. 앞 학생은 그대로 둔다(화면을 덮지 않는다). */
+.navLoading {
+  position: relative;
+  z-index: 5;
+  flex: none;
+  height: 0;
+}
+.navLoading::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: var(--blue);
+  transform-origin: left;
+  animation: navLoading 1.2s cubic-bezier(0.1, 0.6, 0.2, 1) both;
+}
+/* 받는 데 걸릴 시간을 모르니 처음에 빨리, 끝 가까이에서 천천히 찬다(끝까지 차지는 않는다). */
+@keyframes navLoading {
+  from {
+    transform: scaleX(0.08);
+  }
+  to {
+    transform: scaleX(0.88);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .navLoading::after {
+    animation: none;
+    transform: scaleX(0.5);
+  }
+}
+
+/* 종이 위 표시(심사 화면에서만): 채움 = 교수 판단, 윤곽 = AI 제안, 코발트 테두리 = 지금 보는 질문.
+   학생 화면의 종이(paper.module.css)는 그대로 두고 여기서만 덮어쓴다. */
+.review .reviewPaper [data-paper-flag] {
+  background: #fff;
+  color: var(--tone);
+  box-shadow:
+    inset 0 0 0 1.5px var(--tone),
+    0 8px 16px -12px rgba(24, 32, 44, 0.5);
+}
+.review .reviewPaper [data-paper-flag="judged"] {
+  background: var(--tone);
+  color: #fff;
+  box-shadow: 0 8px 16px -12px rgba(24, 32, 44, 0.5);
+}
+.review .reviewPaper [data-paper-flag][aria-pressed="true"] {
+  box-shadow:
+    inset 0 0 0 1.5px var(--tone),
+    0 0 0 2px #fff,
+    0 0 0 4px var(--blue);
+}
+.review .reviewPaper [data-paper-flag="judged"][aria-pressed="true"] {
+  box-shadow:
+    0 0 0 2px #fff,
+    0 0 0 4px var(--blue);
+}
+.review .reviewPaper [data-paper-flag] small {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  opacity: 1;
+  color: var(--gray-600);
+}
+.review .reviewPaper [data-paper-flag="judged"] small {
+  color: inherit;
+  opacity: 0.86;
+}
+.review .reviewPaper [data-paper-flag="judged"] .factDot {
+  box-shadow: 0 0 0 1.5px #fff;
+}
+.review .reviewPaper button[data-paper-flag]:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 5px;
+}
+/* 짚은 곳 밖을 덮는 막과 물러난 글자를 옅게: 주변도 읽으면서 판단할 수 있게 */
+.review .reviewPaper [data-dim] path {
+  fill: rgba(22, 30, 44, 0.12);
+}
+.review .reviewPaper[data-material="document"] :not([data-active]) > [data-text],
+.review .reviewPaper[data-material="document"] article > header {
+  color: var(--gray-600);
+}
+.review .reviewPaper[data-material="code"] :not([data-active]) > [data-text] {
+  opacity: 0.72;
+}
+
+.panel {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+}
+.reviewWide .panel {
+  border-left: 1px solid var(--gray-100);
+  box-shadow: -20px 0 44px -34px rgba(24, 32, 44, 0.3);
+}
+.review:not(.reviewWide) .panel {
+  width: 100%;
+  max-width: 780px;
+  margin: 0 auto;
+  flex: 1;
+}
+.panelBody {
+  flex: 1;
+  min-height: 0;
+  padding: 14px 28px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* 1) 학생 한 줄 */
+.student {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 10px;
+  border-radius: 8px;
+}
+.name {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 26px;
+}
+.meta {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--gray-600);
+}
+.progress {
+  margin-left: auto;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--gray-600);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.progress b {
+  font-weight: 800;
+  color: var(--text);
+}
+
+/* 2) 대면 확인 권장: 한 줄 띠. 펼치면 관찰된 사실 전부 */
+.checkBand {
+  flex: none;
+  border-radius: 10px;
+  background: #fffaf2;
+  box-shadow: inset 0 0 0 1px #f6d3a6;
+}
+.bandLine {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  min-height: 38px;
+  padding: 4px 4px 4px 12px;
+  font-size: 13px;
+}
+.bandLine p {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+.bandLine p b {
+  font-weight: 800;
+  color: var(--part);
+  white-space: nowrap;
+}
+.bandLine p span {
+  font-weight: 600;
+  color: var(--gray-600);
+  white-space: nowrap;
+}
+.bandMore {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  height: 28px;
+  padding: 0 4px 0 8px;
+  border-radius: 7px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text);
+  transition: background 0.15s var(--ease);
+}
+.bandMore:hover {
+  background: var(--part-50);
+}
+.bandMore svg {
+  width: 14px;
+  height: 14px;
+  transition: transform 0.2s var(--ease);
+}
+.bandMore[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+.checkBand .bandBtn {
+  margin-left: auto;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  box-shadow: inset 0 0 0 1px var(--gray-200);
+}
+.checkBand .bandBtn:hover:not(:disabled) {
+  box-shadow: inset 0 0 0 1px var(--gray-400);
+}
+.bandDone {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding-right: 8px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--gray-600);
+}
+.bandDone svg {
+  width: 14px;
+  height: 14px;
+}
+.bandFacts {
+  max-height: 32vh;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  margin: 0 12px;
+  padding: 10px 0 12px;
+  border-top: 1px solid #f6d3a6;
+  animation: partIn 0.2s var(--ease) backwards;
+}
+.bandReasons {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px 16px;
+}
+.bandReasons li {
+  position: relative;
+  padding-left: 13px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.bandReasons li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 7px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--part);
+}
+.bandFacts .sig {
+  margin-top: 10px;
+}
+
+/* 관찰된 사실이 있다는 점 */
+.factDot {
+  flex: none;
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--part);
+}
+
+/* 3) 질문 고르기: 한 줄, 칸마다 질문 번호 + 상태 하나 */
+.qtabs {
+  flex: none;
+  display: flex;
+  gap: 6px;
+}
+.qtab {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 10px;
+  box-shadow: inset 0 0 0 1px var(--gray-200);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--gray-600);
+  white-space: nowrap;
+  transition:
+    box-shadow 0.15s var(--ease),
+    background 0.15s var(--ease);
+}
+.qtab > b {
+  font-weight: 700;
+}
+.qtab:hover {
+  box-shadow: inset 0 0 0 1px var(--gray-400);
+}
+.qtabOn,
+.qtabOn:hover {
+  box-shadow: inset 0 0 0 1.5px var(--blue);
+  color: var(--text);
+}
+.qtabOn > b {
+  font-weight: 800;
+}
+.qtab .factDot {
+  margin-left: auto;
+}
+.qState {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--tone);
+}
+.qStateText {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.qStateAi .qStateText {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--gray-600);
+}
+
+/* 4) 질문: 교수가 정한 기준(작은 줄) + 질문 문장 */
+.qSwap {
+  display: flex;
+  flex-direction: column;
+  padding-top: 4px;
+  animation: qSwapIn 0.32s var(--ease) backwards;
+}
+@keyframes qSwapIn {
+  from {
+    opacity: 0;
+    transform: translateX(14px);
+  }
+}
+.crit {
+  margin-bottom: 4px;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--gray-600);
+}
+.crit b {
+  margin-right: 7px;
+  font-weight: 800;
+}
+.dq {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.022em;
+  line-height: 1.5;
+}
+/* 질문이 기댄 과제 원문과 검수 표시 */
+.groundGap {
+  margin-top: 10px;
+}
+/* 종이가 옆에 없을 때 질문 아래에 놓는, 짚은 곳 조각 */
+.source {
+  margin-top: 12px;
+}
+
+/* 5) 갈래 탭(밑줄형): 문답 / 답한 흐름 / AI 제안 */
+.parts {
+  flex: none;
+  display: flex;
+  gap: 22px;
+  height: 36px;
+  margin-top: 10px;
+  background: #fff;
+  box-shadow: inset 0 -1px 0 var(--gray-100);
+}
+.part {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--gray-600);
+  white-space: nowrap;
+  transition: color 0.15s var(--ease);
+}
+.part::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px 2px 0 0;
+  background: var(--blue);
+  opacity: 0;
+  transform: scaleX(0.6);
+  transition:
+    opacity 0.18s var(--ease),
+    transform 0.18s var(--ease);
+}
+.part:hover {
+  color: var(--text);
+}
+.partOn {
+  color: var(--text);
+}
+.partOn::after {
+  opacity: 1;
+  transform: none;
+}
+.partFacts {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--gray-600);
+  font-variant-numeric: tabular-nums;
+}
+.partFacts i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--part);
+}
+.partScroll {
+  padding: 16px 0 28px;
+  animation: partIn 0.22s var(--ease) backwards;
+}
+@keyframes partIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+/* 넓은 화면: 위쪽(학생·질문·탭)과 아래 판단 자리는 그대로 있고, 갈래 안쪽만 스크롤한다. */
+.reviewWide .qSwap {
+  flex: 1;
+  min-height: 0;
+}
+.reviewWide .partScroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  margin: 0 -28px;
+  padding: 16px 28px 24px;
+}
+.reviewWide .partScroll:focus-visible {
+  outline-offset: -3px;
+}
+@media (max-height: 620px) {
+  /* 창이 아주 낮으면 패널 전체를 스크롤한다(갈래 안쪽이 몇 줄밖에 안 남으므로). */
+  .reviewWide .panelBody {
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+  .reviewWide .qSwap {
+    flex: none;
+  }
+  .reviewWide .partScroll {
+    flex: none;
+    overflow: visible;
+  }
+}
+
+/* 문답 */
+.convo {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+/* 학생이 한 말: 왼쪽 선으로 면접관의 말과 가른다. 패널에서 가장 넓은 본문 */
+.said {
+  padding: 0 0 0 14px;
+  border-left: 3px solid var(--blue-100);
+  font-size: 16px;
+  line-height: 1.75;
+}
+.saidMeta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+  margin-bottom: 3px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.6;
+  color: var(--gray-600);
+}
+.saidMeta em {
+  font-style: normal;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--part);
+  background: var(--part-50);
+  border-radius: 6px;
+  padding: 1px 7px;
+}
+.hint {
+  margin-left: auto;
+  font-weight: 500;
+}
+.hint .mark {
+  font-weight: 600;
+  color: var(--text);
+  padding: 1px 2px;
+}
+.play {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--blue);
+  background: var(--blue-50);
+  border-radius: 999px;
+  padding: 2px 10px 2px 7px;
+  font-variant-numeric: tabular-nums;
+}
+.play svg {
+  width: 12px;
+  height: 12px;
+}
+.play:hover {
+  background: var(--blue-100);
+}
+/* AI가 근거로 고른 구절: 종이의 형광펜과 같은 획 */
+.mark {
+  background: linear-gradient(rgba(46, 91, 255, 0.2), rgba(46, 91, 255, 0.2)) no-repeat 0 62% / 100% 74%;
+  padding: 1px 0;
+  font-weight: 600;
+}
+.follow {
+  padding-top: 16px;
+  border-top: 1px solid var(--gray-100);
+}
+.follow small {
+  display: block;
+  margin-bottom: 3px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--gray-600);
+}
+.follow p {
+  font-size: 14.5px;
+  font-weight: 650;
+  line-height: 1.55;
+}
+.follow > span {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--gray-600);
+}
+.tap {
+  padding-top: 14px;
+  border-top: 1px solid var(--gray-100);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--gray-600);
+}
+.tap > p:first-child b {
+  font-weight: 700;
+  margin-right: 8px;
+}
+.tapGot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 12px;
+  color: var(--text);
+}
+.tapGot b {
+  font-weight: 700;
+}
+.tapGot .clY,
+.tapGot .clN {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+.tapGot svg {
+  width: 14px;
+  height: 14px;
+}
+.clY {
+  color: var(--ok);
+  font-weight: 800;
+}
+.clN {
+  color: var(--no);
+  font-weight: 800;
+}
+
+/* AI 제안: 근거를 읽은 뒤에 보는 갈래. 윤곽 표기 = 아직 교수 판단이 아니다 */
+.aiRead {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.aiRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--gray-600);
+}
+.aiVerdict {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  padding: 0 9px;
+  border-radius: 7px;
+  box-shadow: inset 0 0 0 1px var(--tone);
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--tone);
+}
+.aiSummary {
+  font-size: 15px;
+  line-height: 1.7;
+}
+.concepts {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 12px;
+  border-top: 1px solid var(--gray-100);
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+.concepts > div {
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr);
+  gap: 8px;
+}
+.concepts dt {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 21px;
+  font-size: 12.5px;
+}
+.concepts dt svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* 6) 판단 자리: 항상 손 닿는 아래쪽에. 줄마다 교수가 정한 수준 문장이 붙는다 */
+.judge {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border-top: 1px solid var(--gray-100);
+  padding: 10px 28px calc(12px + env(safe-area-inset-bottom));
+  background: #fff;
+}
+.review:not(.reviewWide) .judge {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+}
+.judgeHead {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 18px;
+  font-size: 12.5px;
+  line-height: 18px;
+}
+.judgeHead b {
+  font-weight: 700;
+  white-space: nowrap;
+}
+.judgeSaved,
+.judgeError {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: right;
+}
+.judgeSaved {
+  color: var(--ok);
+}
+.judgeSaved:empty {
+  display: none;
+}
+.judgeSaved svg {
+  width: 14px;
+  height: 14px;
+}
+.judgeError {
+  color: var(--no);
+}
+.jName {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+}
+/* 세 줄: [막대] 이름 | 수준 문장 | 키 */
+.judgeList {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.judgeList button {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 36px;
+  padding: 5px 9px 5px 12px;
+  border-radius: 10px;
+  box-shadow: inset 0 0 0 1px var(--gray-200);
+  text-align: left;
+  transition:
+    background 0.15s var(--ease),
+    box-shadow 0.15s var(--ease);
+}
+.judgeList .jName {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--tone);
+}
+.jLevel {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--gray-600);
+}
+.judgeList button:hover {
+  box-shadow: inset 0 0 0 1px var(--tone);
+}
+.judgeList button[aria-checked="true"] {
+  background: var(--tone-50);
+  box-shadow: inset 0 0 0 1.5px var(--tone);
+}
+.judgeList button[aria-checked="true"] .jName {
+  font-weight: 800;
+}
+.judgeList button[aria-checked="true"] .jLevel {
+  color: var(--text);
+  font-weight: 600;
+}
+/* 수준 문장이 없거나 창이 낮거나 좁을 때: 가로 버튼 셋 */
+.judgeRow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.judgeRow button {
+  height: 48px;
+  border-radius: 12px;
+  box-shadow: inset 0 0 0 1px var(--gray-200);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 12px 0 14px;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--tone);
+  white-space: nowrap;
+  transition:
+    background 0.15s var(--ease),
+    box-shadow 0.15s var(--ease);
+}
+.judgeRow button:hover {
+  box-shadow: inset 0 0 0 1px var(--tone);
+  background: var(--tone-50);
+}
+.judgeRow button[aria-checked="true"] {
+  background: var(--tone);
+  box-shadow: none;
+  color: #fff;
+}
+.judgeFoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 18px;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--gray-600);
+}
+.judgeFoot .nextBtn {
+  flex: none;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 10px;
+  font-size: 13.5px;
+}
+.judgeFoot .nextBtn kbd {
+  border-color: transparent;
+}
+
+/* 헤더 왼쪽: 과제 제목은 글자(링크 아님) */
+.crumbTitle {
+  color: var(--text);
+  font-weight: 700;
+}
+
+/* 답한 흐름 */
+.flow {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.legend {
+  display: flex;
+  gap: 4px 14px;
+  font-size: 12px;
+  color: var(--gray-600);
+  font-weight: 600;
+  flex-wrap: wrap;
+}
+.legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.legend i {
+  display: inline-block;
+  width: 14px;
+  height: 10px;
+  border-radius: 3px;
+}
+.tl {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.tlRow {
+  display: grid;
+  grid-template-columns: 84px 1fr 96px;
+  align-items: center;
+  gap: 12px;
+  font-size: 12.5px;
+}
+.tlK {
+  color: var(--gray-600);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.tlV {
+  text-align: right;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.tlBar {
+  height: 16px;
+  border-radius: 5px;
+  background: var(--gray-100);
+  position: relative;
+  overflow: hidden;
+}
+.tlBar i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: 4px;
+}
+.sigHead {
+  padding-top: 14px;
+  border-top: 1px solid var(--gray-100);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--gray-600);
+}
+.sig {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.sigHead + .sig {
+  margin-top: -6px;
+}
+.sig li {
+  font-size: 13px;
+  color: var(--gray-600);
+  line-height: 1.5;
+  padding-left: 14px;
+  position: relative;
+}
+.sig li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 7px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--part);
+}
+.sig b {
+  color: var(--text);
+  font-weight: 700;
+  margin-right: 6px;
+}
+.calm {
+  font-size: 13px;
+  color: var(--gray-600);
+}
+
+/* 3채널 근거 */
+.three {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+.pane {
+  border-radius: 12px;
+  overflow: hidden;
+  background: #1b2330;
+  position: relative;
+  aspect-ratio: 16 / 10;
+}
+.pane img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.pane em {
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  font-style: normal;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #fff;
+  background: rgba(14, 20, 29, 0.72);
+  border-radius: 7px;
+  padding: 2px 8px;
+}
+.paneEmpty {
+  display: grid;
+  place-items: center;
+  color: #8a96aa;
+  font-size: 12.5px;
+  height: 100%;
+}
+.scrub {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+  font-size: 12.5px;
+  color: var(--gray-600);
+  font-weight: 600;
+}
+.scrub input {
+  flex: 1;
+  accent-color: var(--blue);
+}
+
+/* 휴대폰: 학생 카드 */
+.cards {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.card {
+  display: block;
+  text-decoration: none;
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: inset 0 0 0 1px var(--gray-200);
+  padding: 16px;
+}
+.cardCheck {
+  box-shadow: inset 0 0 0 1px var(--gray-200), inset 4px 0 0 var(--part);
+}
+.cardTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.cardQs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 14px;
+}
+
+/* 좁은 화면(종이 없이 한 단): 페이지가 스크롤하고 판단 자리는 바닥에 붙는다 */
+.review:not(.reviewWide) .panelBody {
+  padding-top: 20px;
+  gap: 14px;
+}
+
+@media (max-width: 640px) {
+  .wrap {
+    padding: 20px 16px 48px;
+  }
+  .panelBody,
+  .review:not(.reviewWide) .panelBody {
+    padding: 14px 16px 0;
+  }
+  .judge {
+    padding: 8px 16px calc(10px + env(safe-area-inset-bottom));
+  }
+  .judgeRow button {
+    justify-content: center;
+    height: 46px;
+    padding: 0 8px;
+    font-size: 13.5px;
+  }
+  .judgeRow kbd,
+  .judgeFoot kbd {
+    display: none;
+  }
+  .qtab {
+    padding: 0 10px;
+    gap: 6px;
+  }
+  .hint {
+    margin-left: 0;
+    flex-basis: 100%;
+  }
+  .bandReasons {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .checkBand .bandBtn {
+    flex: 1 1 100%;
+    margin: 0 7px 4px 0;
+  }
+  .three {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tlRow {
+    grid-template-columns: 76px 1fr 78px;
+    gap: 8px;
+  }
+}
+@media (max-width: 420px) {
+  /* 칸이 좁으면 상태는 막대 모양만: 채운 막대 = 교수 판단, 윤곽 막대 = AI 제안(글자는 읽기 프로그램에 남는다) */
+  .qtab .qStateText {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qSwap,
+  .partScroll,
+  .bandFacts,
+  .review[data-enter="next"] > *,
+  .review[data-enter="prev"] > * {
+    animation: none;
+  }
+  .part,
+  .part::after,
+  .bandMore svg {
+    transition: none;
+  }
+}
+
+/* 응시 영상(이슈 #11): 머리글의 "응시 영상" 자리는 늘 있고(영상이 없으면 눌리지 않는다), "이 질문 부분 보기"는 영상이 있는 응시에만 붙는다. */
+.videoBtn {
+  align-self: center;
+}
+/* 영상이 없는 응시: 자리는 남기되 눌리지 않는 것이 보이게(테두리 없는 회색 면 + "없음" 글자). */
+.videoBtn:disabled {
+  background: var(--gray-50);
+  box-shadow: none;
+  color: var(--gray-600);
+  cursor: default;
+}
+.watch {
+  float: right;
+  margin: -4px 0 0 12px;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--blue);
+  background: var(--blue-50);
+}
+.watch:hover {
+  background: var(--blue-100);
+}

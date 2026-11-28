@@ -1,0 +1,700 @@
+/* 과제 종이. 책상(desk) 위에 쪽(sheet)이 놓이고, 질문이 짚은 곳에 형광펜과 깃발이 붙는다. */
+.desk {
+  --pad: 30px;
+  --flag-w: 0px;
+  --serif: "Noto Serif KR", "Nanum Myeongjo", "Apple SD Gothic Neo", serif;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 18px calc(16px + var(--flag-w)) 24px 16px;
+  background: #eef1f5;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.withFlags {
+  --flag-w: 96px;
+}
+.deskCode {
+  --flag-w: 0px;
+  padding: 12px;
+  background: #0c131d;
+}
+
+.sheet {
+  position: relative;
+  width: 100%;
+  max-width: var(--sheet-max, none);
+  align-self: center;
+  background: #fff;
+  border-radius: 3px;
+  padding: 38px var(--pad) 30px;
+  box-shadow: 0 1px 1px rgba(24, 32, 44, 0.06), 0 14px 34px -20px rgba(24, 32, 44, 0.32);
+  font-family: var(--serif);
+  color: var(--text);
+}
+.head {
+  margin-bottom: 20px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--gray-200);
+}
+.head h2 {
+  font-size: var(--title-size, 18.5px);
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+}
+.head p {
+  margin-top: 6px;
+  font-family: var(--sans);
+  font-size: 12.5px;
+  color: var(--gray-600);
+}
+.pageNo {
+  margin-top: 22px;
+  text-align: center;
+  font-family: var(--sans);
+  font-size: 11.5px;
+  color: var(--gray-400);
+}
+
+.row {
+  position: relative;
+}
+.row + .row {
+  margin-top: 13px;
+}
+.para {
+  font-size: var(--para-size, 14px);
+  line-height: 1.95;
+  text-indent: 1em;
+  transition: color 0.5s var(--ease);
+}
+.spot .row:not([data-active]) .para,
+.spot .head {
+  color: #9aa3b1;
+}
+.spot .line:not([data-active]) .codeText {
+  opacity: 0.45;
+}
+
+/* ── 종이 위에서 고르기 ── */
+.picking [data-off] .para,
+.picking .head {
+  color: #b1b8c4;
+}
+.picking .line[data-off] .codeText,
+.picking .line[data-off] .num {
+  opacity: 0.32;
+}
+.picking .row + .row {
+  margin-top: 24px;
+}
+.row[data-pick] {
+  cursor: pointer;
+  outline: none;
+}
+.row[data-pick]::before {
+  content: "";
+  position: absolute;
+  inset: -8px -16px;
+  border-radius: 9px;
+  background: rgba(46, 91, 255, 0.035);
+  box-shadow: inset 0 0 0 1.5px var(--blue-100);
+  transition: background 0.15s var(--ease), box-shadow 0.15s var(--ease);
+}
+.row[data-pick] .para {
+  position: relative;
+}
+.row[data-pick]:hover::before,
+.row[data-pick]:focus-visible::before {
+  background: rgba(46, 91, 255, 0.1);
+  box-shadow: inset 0 0 0 2px var(--blue);
+}
+.row[data-picked]::before,
+.row[data-picked]:hover::before {
+  background: rgba(46, 91, 255, 0.18);
+  box-shadow: inset 0 0 0 2px var(--blue);
+}
+.line[data-pick] {
+  cursor: pointer;
+  outline: none;
+  color: #e9eef6;
+  box-shadow: inset 3px 0 0 #3b4a63;
+}
+.line[data-pick]:hover,
+.line[data-pick]:focus-visible {
+  background: rgba(255, 255, 255, 0.09);
+  box-shadow: inset 3px 0 0 #8ea6ff;
+}
+.line[data-picked],
+.line[data-picked]:hover {
+  background: var(--blue);
+  box-shadow: inset 3px 0 0 #fff;
+  color: #fff;
+}
+.line[data-pick] .num {
+  color: #93a1b8;
+}
+.line[data-picked] .num {
+  color: #d9e3ff;
+}
+
+/* 형광펜: 여러 줄에 걸친 글을 한 획처럼 왼쪽에서 오른쪽으로, 줄 순서대로 긋는다. */
+.row[data-tone] .ink {
+  background: linear-gradient(var(--hl), var(--hl)) no-repeat 0 62% / 100% 74%;
+  animation: draw 0.9s var(--ease) both;
+  padding: 1px 0;
+}
+.row[data-tone="not_explained"] .ink {
+  text-decoration: underline wavy color-mix(in srgb, var(--no) 55%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+@keyframes draw {
+  from {
+    background-size: 0% 74%;
+  }
+}
+
+.no {
+  position: absolute;
+  left: calc(8px - var(--pad));
+  top: 5px;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--tone);
+  color: #fff;
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+/* 깃발: 종이 오른쪽 가장자리 밖으로 나온 색인표. */
+.flag {
+  position: absolute;
+  z-index: 1;
+  top: 1px;
+  left: calc(100% + var(--pad) - 7px);
+  width: calc(var(--flag-w) + 2px);
+  min-height: 34px;
+  padding: 6px 8px 6px 13px;
+  border-radius: 2px 9px 9px 2px;
+  background: var(--tone-50);
+  color: var(--tone);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--tone) 22%, transparent), 0 8px 16px -12px rgba(24, 32, 44, 0.5);
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.35;
+  text-align: left;
+  text-indent: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  white-space: nowrap;
+  transition: transform 0.25s var(--ease), background 0.2s, color 0.2s;
+}
+.flag small {
+  font-size: 10.5px;
+  font-weight: 700;
+  opacity: 0.8;
+}
+button.flag:hover {
+  transform: translateX(3px);
+}
+.flag[aria-pressed="true"] {
+  background: var(--tone);
+  color: #fff;
+  transform: translateX(6px);
+}
+button.flag:focus-visible {
+  outline: 2px solid var(--tone);
+  outline-offset: 2px;
+}
+
+/* ── 코드 ── */
+.codeSheet {
+  max-width: none;
+  background: var(--code-bg);
+  color: var(--code-text);
+  border-radius: 12px;
+  padding: 0 0 12px;
+  font-family: var(--mono);
+  box-shadow: none;
+}
+.codeHead {
+  /* 코드를 내려 읽어도 어느 파일인지 보이게 위에 붙여 둔다. */
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--code-bg);
+  border-radius: 12px 12px 0 0;
+  padding: 11px 18px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid #1e2836;
+  color: #e6ecf5;
+  font-size: 12.5px;
+  font-weight: 500;
+}
+/* 긴 줄은 접지 않고 옆으로 민다. 모든 줄이 가장 긴 줄만큼 넓어야 표시가 끝까지 칠해진다. */
+.codeScroll {
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #2a3648 transparent;
+}
+.codeLines {
+  display: inline-block;
+  min-width: 100%;
+  vertical-align: top;
+}
+.line {
+  position: relative;
+  display: flex;
+  align-items: center;
+  font-size: var(--code-size, 13px);
+  line-height: 2;
+}
+.lineAfterGap {
+  margin-top: 14px;
+  border-top: 1px dashed #2a3648;
+  padding-top: 14px;
+}
+.num {
+  flex: 0 0 46px;
+  text-align: right;
+  padding-right: 14px;
+  color: var(--code-num);
+  user-select: none;
+}
+.codeText {
+  flex: 1 0 auto;
+  white-space: pre;
+  padding-right: 18px;
+  transition: opacity 0.5s var(--ease);
+}
+.line[data-tone] {
+  background: color-mix(in srgb, var(--tone) 26%, transparent);
+  box-shadow: inset 3px 0 0 var(--tone);
+  color: #f1f5fb;
+  animation: lineIn 0.7s var(--ease) both;
+}
+.line[data-tone="plain"] {
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: inset 3px 0 0 #5b6a80;
+}
+.line[data-tone] .num {
+  color: #c9d3e2;
+}
+.lineNo {
+  position: sticky;
+  right: 10px;
+  flex: none;
+  margin-left: auto;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--tone);
+  color: #fff;
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1;
+}
+.reveal .lineNo {
+  animation: flagIn 0.5s var(--ease) both;
+  animation-delay: calc(1.75s + var(--i) * 0.75s);
+}
+/* 코드에서는 깃발이 종이 안 오른쪽에 붙어, 옆으로 밀어도 따라온다. */
+.codeSheet .flag {
+  position: sticky;
+  top: auto;
+  left: auto;
+  right: 8px;
+  flex: none;
+  width: auto;
+  min-height: 0;
+  margin-left: auto;
+  flex-direction: row;
+  align-items: baseline;
+  gap: 6px;
+  padding: 1px 9px;
+  border-radius: 7px;
+  background: var(--tone);
+  color: #fff;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14);
+  font-size: 11.5px;
+  line-height: 1.7;
+}
+.codeSheet .flag[aria-pressed="true"],
+.codeSheet button.flag:hover {
+  transform: none;
+  box-shadow: 0 0 0 2px #fff;
+}
+@keyframes lineIn {
+  from {
+    background: transparent;
+    box-shadow: inset 0 0 0 transparent;
+  }
+}
+
+/* ── 펼쳐 보기: 쪽을 옆으로 나란히 ── */
+.spread {
+  --pad: 26px;
+  --para-size: 12.5px;
+  --title-size: 15.5px;
+  --code-size: 12px;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  align-content: flex-start;
+  gap: 16px;
+}
+.spread .sheet {
+  flex: 1 1 300px;
+  max-width: 420px;
+  align-self: flex-start;
+  padding-top: 30px;
+}
+.spread .codeSheet {
+  flex-basis: 100%;
+  max-width: none;
+  padding-top: 0;
+}
+.spread .para {
+  line-height: 1.85;
+}
+.spread .row + .row {
+  margin-top: 10px;
+}
+.spread .no {
+  left: calc(4px - var(--pad));
+  top: 3px;
+}
+
+/* ── 처음 읽는 장면 ── */
+.sweep {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.reveal .sweep::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -30%;
+  height: 26%;
+  background: linear-gradient(180deg, transparent, rgba(46, 91, 255, 0.13) 70%, rgba(46, 91, 255, 0.34) 100%);
+  border-bottom: 1.5px solid rgba(46, 91, 255, 0.55);
+  animation: sweep 1.5s cubic-bezier(0.4, 0, 0.3, 1) both;
+}
+@keyframes sweep {
+  to {
+    top: 104%;
+  }
+}
+.reveal .row[data-tone] .ink {
+  animation-delay: calc(1.45s + var(--i) * 0.75s);
+}
+.reveal .line[data-tone] {
+  animation-delay: calc(1.45s + var(--i) * 0.75s);
+}
+.reveal .no,
+.reveal .flag {
+  animation: flagIn 0.5s var(--ease) both;
+  animation-delay: calc(1.75s + var(--i) * 0.75s);
+}
+@keyframes flagIn {
+  from {
+    opacity: 0;
+    transform: translateX(-12px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .row[data-tone] .ink,
+  .line[data-tone],
+  .reveal .sweep::before,
+  .reveal .no,
+  .reveal .lineNo,
+  .reveal .flag {
+    animation: none;
+  }
+}
+
+/* ── 작은 종이 그림(반 전체 표) ── */
+.thumbs {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  vertical-align: middle;
+}
+.thumb {
+  display: block;
+  overflow: visible;
+  filter: drop-shadow(0 3px 5px rgba(24, 32, 44, 0.13));
+}
+.thumbSheet {
+  fill: #fff;
+  stroke: var(--gray-200);
+}
+.thumbBar {
+  fill: #d3d9e2;
+}
+.thumbBar[data-tone] {
+  fill: var(--tone);
+  opacity: 0.55;
+}
+.thumbFlag {
+  fill: var(--tone);
+}
+.thumb[data-code] .thumbSheet {
+  fill: var(--code-bg);
+  stroke: var(--code-bg);
+}
+.thumb[data-code] .thumbBar {
+  fill: #3a475b;
+}
+.thumb[data-code] .thumbBar[data-tone] {
+  fill: var(--tone);
+  opacity: 1;
+}
+.thumbMore {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--gray-400);
+}
+
+/* ── 쪽 그림 그대로의 종이 ── */
+.pageSheet {
+  padding: 0;
+  overflow: visible;
+  background: #fff;
+}
+.pageWide {
+  max-width: calc(var(--sheet-max, 740px) * 1.28);
+}
+.pageImg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: inherit;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+/* 상자 밖을 덮는 막. 짚은 곳만 밝게 남는다. */
+.dim {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.45s var(--ease);
+}
+.dim path {
+  fill: rgba(22, 30, 44, 0.34);
+  transition: d 0.55s var(--ease);
+}
+.dimOn {
+  opacity: 1;
+}
+.dimPick {
+  opacity: 1;
+}
+.dimPick path {
+  fill: rgba(22, 30, 44, 0.18);
+}
+.markLayer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+}
+.markBox {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--tone) 13%, transparent);
+  box-shadow: 0 0 0 2px var(--tone);
+  mix-blend-mode: multiply;
+  transform-origin: left center;
+  animation: boxIn 0.7s var(--ease) both;
+}
+.markLayer[data-tone="plain"] .markBox {
+  background: rgba(24, 32, 44, 0.05);
+  box-shadow: 0 0 0 1.5px rgba(24, 32, 44, 0.35);
+}
+.markLayer[data-active] .markBox {
+  background: transparent;
+  box-shadow: 0 0 0 2.5px var(--tone), 0 0 0 8px color-mix(in srgb, var(--tone) 18%, transparent);
+  mix-blend-mode: normal;
+}
+.markNo {
+  position: absolute;
+  left: -11px;
+  top: -11px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--tone);
+  color: #fff;
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 800;
+  box-shadow: 0 0 0 2px #fff;
+  mix-blend-mode: normal;
+}
+.markLayer .flag {
+  pointer-events: auto;
+  left: calc(100% + 10px);
+  top: 0;
+}
+.pageSheet .markLayer[data-active] {
+  z-index: 2;
+}
+@keyframes boxIn {
+  from {
+    opacity: 0;
+    transform: scaleX(0.6);
+  }
+}
+.reveal .markBox {
+  animation-delay: calc(1.45s + var(--i) * 0.75s);
+}
+.reveal .markLayer .flag,
+.reveal .markNo {
+  animation: flagIn 0.5s var(--ease) both;
+  animation-delay: calc(1.75s + var(--i) * 0.75s);
+}
+/* 종이 위에서 고르기: 고를 수 있는 블록만 밝게 뚫린다. */
+.pickBox {
+  position: absolute;
+  cursor: pointer;
+  outline: none;
+  border-radius: 6px;
+  box-shadow: 0 0 0 1.5px rgba(46, 91, 255, 0.55);
+  transition: background 0.15s var(--ease), box-shadow 0.15s var(--ease);
+}
+.pickBox:hover,
+.pickBox:focus-visible {
+  box-shadow: 0 0 0 2.5px var(--blue), 0 10px 24px -10px rgba(46, 91, 255, 0.5);
+}
+.pickBox[data-picked] {
+  background: rgba(46, 91, 255, 0.16);
+  box-shadow: 0 0 0 3px var(--blue);
+}
+@media (prefers-reduced-motion: reduce) {
+  .markBox,
+  .reveal .markLayer .flag,
+  .reveal .markNo {
+    animation: none;
+  }
+}
+.spread .pageSheet {
+  flex: 1 1 300px;
+  max-width: 440px;
+  padding: 0;
+}
+.spread .pageWide {
+  flex-basis: 100%;
+  max-width: 760px;
+}
+
+/* ── 쪽 그림 썸네일 ── */
+.pthumb {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  background: #fff;
+  border-radius: 2px;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(24, 32, 44, 0.08), 0 4px 10px -4px rgba(24, 32, 44, 0.3);
+}
+.pthumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.pthumb i {
+  position: absolute;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--tone) 30%, transparent);
+  box-shadow: 0 0 0 1.5px var(--tone);
+  transition: opacity 0.3s var(--ease);
+}
+.pthumb i.pthumbFaint {
+  opacity: 0.18;
+}
+.pstack {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  vertical-align: middle;
+}
+
+
+/* ── 교수 심사 화면(glide): 짚은 곳에 닿으면 그 자리가 한 번 반짝인다. 넘어가는 동안은 종이가 살짝 흐려진다. ── */
+.desk[data-gliding] article {
+  filter: blur(0.6px);
+  transition: filter 0.12s linear;
+}
+.desk[data-landing] [data-active] {
+  animation: paperLand 0.9s var(--ease);
+}
+@keyframes paperLand {
+  0% {
+    box-shadow: 0 0 0 0 rgba(46, 91, 255, 0.5);
+  }
+  60% {
+    box-shadow: 0 0 0 12px rgba(46, 91, 255, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(46, 91, 255, 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .desk[data-gliding] article {
+    filter: none;
+  }
+  .desk[data-landing] [data-active] {
+    animation: none;
+  }
+}
+
+
+/* ── 코드 색(교수 심사 화면에서만 켠다). 어두운 코드 바탕 위에서 읽히는 색 다섯 가지. ── */
+.codeText [data-syn="keyword"] {
+  color: #8fb4ff;
+  font-weight: 600;
+}
+.codeText [data-syn="string"] {
+  color: #7fd1a8;
+}
+.codeText [data-syn="comment"] {
+  color: #6f7f96;
+  font-style: italic;
+}
+.codeText [data-syn="number"] {
+  color: #f0b46a;
+}
+.codeText [data-syn="func"] {
+  color: #e6ecf7;
+  font-weight: 600;
+}
+.codeText [data-syn="builtin"] {
+  color: #b9a6ff;
+}

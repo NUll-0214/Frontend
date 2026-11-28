@@ -1,0 +1,1110 @@
+.page {
+  min-height: 100%;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+}
+.wrap {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 36px 40px 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 44px;
+}
+.topActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.crumbLink {
+  color: var(--gray-600);
+  text-decoration: none;
+}
+.crumbLink:hover {
+  color: var(--text);
+}
+.course {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--gray-600);
+}
+.title {
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.25;
+}
+.lead {
+  margin-top: 6px;
+  font-size: 15px;
+  color: var(--gray-600);
+}
+.note {
+  font-size: 12.5px;
+  color: var(--gray-600);
+  text-align: center;
+}
+.error {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--no);
+}
+.seg {
+  display: inline-flex;
+  background: var(--gray-50);
+  border-radius: 12px;
+  padding: 3px;
+}
+.seg button {
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--gray-600);
+  white-space: nowrap;
+}
+.seg button[aria-pressed="true"] {
+  background: #fff;
+  color: var(--text);
+  box-shadow: 0 1px 3px rgba(24, 32, 44, 0.12);
+}
+
+/* ── 과제 한 개: 머리 ── */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 4px 24px;
+}
+.hero .course,
+.hero .title,
+.hero .stat {
+  grid-column: 1;
+}
+.heroBtn {
+  grid-column: 2;
+  grid-row: 1 / span 3;
+}
+.stat {
+  margin-top: 8px;
+  font-size: 14.5px;
+  color: var(--gray-600);
+}
+.stat b {
+  font-weight: 800;
+  color: var(--text);
+}
+.statCheck {
+  color: var(--part);
+  font-weight: 700;
+}
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.blockHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.blockHead h2 {
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+.blockHead p {
+  margin-top: 4px;
+  max-width: 720px;
+  font-size: 14px;
+  color: var(--gray-600);
+  line-height: 1.6;
+}
+.legend {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--gray-600);
+}
+.legend i {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background: var(--tone);
+  margin-left: 8px;
+}
+.legend i[data-tone="plain"] {
+  background: var(--gray-200);
+}
+
+/* ── 반 전체 이해도 지도 ── */
+.map {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--gray-100);
+}
+.goal {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: 12px 32px;
+  padding: 18px 12px;
+  margin: 0 -12px;
+  border-bottom: 1px solid var(--gray-100);
+  border-radius: 14px;
+  transition: background 0.2s var(--ease);
+}
+.goalOn {
+  background: var(--blue-50);
+  border-bottom-color: transparent;
+}
+.goalHead {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+  border-radius: 10px;
+}
+.goalNo {
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: var(--gray-50);
+  font-size: 14px;
+  font-weight: 800;
+}
+.goalOn .goalNo {
+  background: var(--blue);
+  color: #fff;
+}
+.goalText {
+  font-size: 16.5px;
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: -0.02em;
+}
+.goalText em {
+  display: inline-block;
+  margin-left: 8px;
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--no);
+  background: var(--no-50);
+  border-radius: 6px;
+  padding: 2px 8px;
+  vertical-align: 2px;
+}
+.goalCounts {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  font-variant-numeric: tabular-nums;
+}
+.goalCounts b {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--tone);
+}
+.goalCounts small {
+  font-size: 12.5px;
+  color: var(--gray-400);
+  font-weight: 700;
+}
+/* 학생 한 명 = 한 칸 */
+.cells {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.cell {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--tone) 34%, #fff);
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--tone) 55%, transparent);
+  transition: transform 0.15s var(--ease);
+  animation: cellIn 0.4s var(--ease) both;
+  animation-delay: calc(var(--n) * 22ms);
+}
+.cell[data-tone="plain"] {
+  background: var(--gray-50);
+  box-shadow: inset 0 0 0 1.5px var(--gray-200);
+}
+.cellMine {
+  background: var(--tone);
+  box-shadow: none;
+}
+.cell:hover,
+.cell:focus-visible {
+  transform: scale(1.2);
+}
+/* 과제 한눈에(overview)가 있을 때 지도 한 줄에 덧붙는 것: 배점 · 자주 막힌 곳 · 나란히 보기 */
+.goalWeight {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--gray-600);
+}
+.goalExtra {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding-left: 44px;
+  font-size: 13px;
+}
+.stuck {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+  min-width: 0;
+  line-height: 1.5;
+}
+.stuckLabel {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--gray-600);
+}
+.stuckItem b,
+.stuckMore b {
+  color: var(--no);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.stuckMore summary {
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--gray-600);
+}
+.stuckMore ul {
+  list-style: none;
+  margin-top: 4px;
+}
+.sideBySide {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
+  padding: 0 11px;
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 1px var(--gray-200);
+  background: var(--bg);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.sideBySide:hover {
+  box-shadow: inset 0 0 0 1px var(--gray-400);
+}
+.sideBySide:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+@media (max-width: 640px) {
+  .goalExtra {
+    padding-left: 0;
+    flex-direction: column;
+  }
+}
+@keyframes cellIn {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+
+/* ── 학생들이 낸 과제의 벽 ── */
+.wall {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(172px, 1fr));
+  gap: 28px 22px;
+  padding: 28px;
+  margin: 0 -28px;
+  background: var(--desk);
+  border-radius: 24px;
+}
+.wallItem a,
+.wallItem > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+.wallPaper {
+  position: relative;
+  display: block;
+  transition: transform 0.2s var(--ease);
+}
+.wallItem a:hover .wallPaper,
+.wallItem a:focus-visible .wallPaper {
+  transform: translateY(-4px);
+}
+.wallBlank {
+  display: block;
+  width: 172px;
+  aspect-ratio: 0.707;
+  background: #fff;
+}
+.wallItemLive {
+  opacity: 0.55;
+}
+.wallLive {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--gray-600);
+  background: #fff;
+  border-radius: 999px;
+  padding: 4px 10px;
+  box-shadow: 0 2px 8px rgba(24, 32, 44, 0.15);
+}
+.wallName {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  text-align: center;
+}
+.wallName b {
+  font-size: 14px;
+  font-weight: 800;
+}
+.wallName em {
+  font-style: normal;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--part);
+}
+/* 고른 것이 바뀌면 학생마다 그 자리가 차례로 켜진다 */
+.wallItemFocus i {
+  animation: lightUp 0.5s var(--ease) both;
+  animation-delay: calc(var(--n) * 35ms);
+}
+@keyframes lightUp {
+  from {
+    opacity: 0;
+    transform: scale(1.25);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cell,
+  .wallItemFocus i {
+    animation: none;
+  }
+}
+.brief {
+  border-radius: 16px;
+  background: var(--gray-50);
+  padding: 14px 18px;
+}
+.brief summary {
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--gray-600);
+}
+.brief p {
+  margin-top: 10px;
+  font-size: 14.5px;
+  line-height: 1.7;
+  white-space: pre-line;
+}
+
+/* ── 반 전체 QR(수업 화면에 띄우기) ── */
+.projector {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  background: rgba(14, 20, 30, 0.72);
+  backdrop-filter: blur(6px);
+  padding: 24px;
+}
+.projectorCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  background: #fff;
+  border-radius: 28px;
+  padding: 40px 48px 32px;
+  text-align: center;
+  max-width: 560px;
+}
+.projectorCard h2 {
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.3;
+}
+.projectorHint {
+  font-size: 16px;
+  font-weight: 600;
+}
+.projectorLink {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--gray-600);
+  word-break: break-all;
+}
+.projectorWarn {
+  font-size: 12.5px;
+  color: var(--part);
+}
+
+/* ── 과제 목록 ── */
+.homeHead {
+  margin-bottom: -16px;
+}
+.cards {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: 16px;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  height: 100%;
+  padding: 22px 22px 20px;
+  border-radius: 22px;
+  box-shadow: inset 0 0 0 1px var(--gray-200);
+  text-decoration: none;
+  transition: box-shadow 0.15s var(--ease), transform 0.15s var(--ease);
+}
+.card:hover,
+.card:focus-visible {
+  box-shadow: inset 0 0 0 1.5px var(--text);
+}
+.cardTitle {
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.35;
+}
+.cardStat {
+  font-size: 13px;
+  color: var(--gray-600);
+}
+.cardStat em {
+  font-style: normal;
+  color: var(--part);
+  font-weight: 700;
+}
+.mini {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-top: 12px;
+  padding-top: 14px;
+  border-top: 1px solid var(--gray-100);
+}
+.miniRow {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.miniLabel {
+  display: flex;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--gray-600);
+  white-space: nowrap;
+}
+.miniLabel span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.miniLabel em {
+  flex: none;
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--no);
+}
+.miniBar {
+  display: flex;
+  height: 8px;
+  border-radius: 4px;
+  overflow: hidden;
+  gap: 2px;
+}
+.miniBar i {
+  flex-basis: 0;
+  min-width: 0;
+  background: var(--tone);
+}
+.miniBar i[data-tone="plain"] {
+  background: var(--gray-100);
+}
+.empty {
+  border-radius: 24px;
+  background: var(--gray-50);
+  padding: 56px 24px;
+  text-align: center;
+}
+.empty h2 {
+  font-size: 20px;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+.empty p {
+  color: var(--gray-600);
+  margin-bottom: 18px;
+}
+.footLinks {
+  display: flex;
+  gap: 18px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.footLinks a {
+  color: var(--gray-600);
+  text-decoration: none;
+}
+.footLinks a:hover {
+  color: var(--text);
+}
+
+/* ── 과제 만들기 ── */
+.form {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 40px 24px 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.formRow {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 12px;
+}
+.textarea {
+  height: auto;
+  padding: 14px 16px;
+  line-height: 1.65;
+  resize: vertical;
+}
+.goalsBox {
+  border: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.goalsBox legend {
+  font-size: 13.5px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.goalsEmpty {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  border-radius: 16px;
+  border: 1.5px dashed var(--gray-200);
+  padding: 14px 16px;
+}
+.goalsEmpty p {
+  font-size: 13.5px;
+  color: var(--gray-600);
+}
+.goalsEdit {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.goalsEdit li {
+  display: grid;
+  grid-template-columns: 28px 1fr 36px;
+  align-items: center;
+  gap: 8px;
+}
+.goalsEdit li > span {
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  background: var(--blue-50);
+  color: var(--blue);
+  font-weight: 800;
+  font-size: 13px;
+}
+.goalsEdit li > button {
+  height: 36px;
+  border-radius: 10px;
+  color: var(--gray-400);
+}
+.goalsEdit li > button:hover {
+  color: var(--no);
+  background: var(--no-50);
+}
+.addGoal {
+  grid-column: 2;
+  justify-self: start;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--blue);
+}
+.addGoal:hover {
+  background: var(--blue-50);
+}
+.modes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.mode {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  box-shadow: inset 0 0 0 1.5px var(--gray-100);
+  cursor: pointer;
+}
+.mode:hover {
+  box-shadow: inset 0 0 0 1.5px var(--gray-400);
+}
+.mode:focus-within {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+.modeOn,
+.modeOn:hover {
+  box-shadow: inset 0 0 0 2px var(--blue);
+  background: var(--blue-50);
+}
+.mode b {
+  font-size: 15px;
+  font-weight: 800;
+}
+.mode span {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--gray-600);
+}
+
+/* ── 학생 입장(휴대폰 우선) ── */
+.join {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+}
+.joinTop {
+  height: 56px;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  border-bottom: 1px solid var(--gray-100);
+}
+.brand {
+  font-weight: 800;
+  font-size: 17px;
+  letter-spacing: -0.02em;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.joinBody {
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 28px 20px calc(32px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  flex: 1;
+}
+.joinTitle {
+  margin-top: 2px;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.3;
+}
+.uploadBox {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.uploadLabel {
+  font-size: 13.5px;
+  font-weight: 700;
+}
+.drop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 30px 18px;
+  border-radius: 18px;
+  border: 2px dashed var(--gray-200);
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.15s var(--ease), background 0.15s var(--ease);
+}
+.drop:hover,
+.drop:focus-within,
+.dropOn {
+  border-color: var(--blue);
+  background: var(--blue-50);
+}
+.dropDone {
+  border-style: solid;
+  border-color: var(--blue-100);
+}
+.drop b {
+  font-size: 16px;
+  font-weight: 800;
+  word-break: break-all;
+}
+.drop span {
+  font-size: 13px;
+  color: var(--gray-600);
+}
+.filePreview {
+  max-width: 160px;
+  max-height: 200px;
+  border-radius: 6px;
+  margin-bottom: 8px;
+  box-shadow: 0 6px 16px -8px rgba(24, 32, 44, 0.4);
+}
+.uploadAlt {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.uploadAlt button {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--blue);
+  padding: 6px 2px;
+}
+.demoBox {
+  border-radius: 16px;
+  background: var(--gray-50);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.demoBox p {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gray-600);
+}
+.demoBox .seg {
+  background: #fff;
+}
+.joinFoot {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* 질문을 만드는 동안 */
+.reading {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  padding: 24px;
+  background: var(--desk);
+}
+.readingPaper {
+  position: relative;
+  width: 180px;
+  aspect-ratio: 0.707;
+  background: #fff;
+  border-radius: 3px;
+  overflow: hidden;
+  box-shadow: 0 18px 40px -20px rgba(24, 32, 44, 0.45);
+  display: grid;
+  place-items: center;
+}
+.readingPaper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  margin: 0;
+  box-shadow: none;
+  max-width: none;
+  max-height: none;
+  border-radius: 0;
+}
+.readingLines {
+  position: absolute;
+  inset: 22px 20px;
+  background: repeating-linear-gradient(#d9dee6 0 3px, transparent 3px 13px);
+  mask: linear-gradient(90deg, #000 70%, transparent);
+}
+.readingScan {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 30%;
+  top: -30%;
+  background: linear-gradient(180deg, transparent, rgba(46, 91, 255, 0.16) 70%, rgba(46, 91, 255, 0.4));
+  border-bottom: 2px solid var(--blue);
+  animation: scan 1.8s cubic-bezier(0.4, 0, 0.3, 1) infinite;
+}
+@keyframes scan {
+  to {
+    top: 104%;
+  }
+}
+.readingSteps {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--gray-400);
+}
+.readingSteps li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.readingSteps li::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--gray-200);
+}
+.stepDone {
+  color: var(--gray-600);
+}
+.stepDone::before {
+  background: var(--ok) !important;
+}
+.stepNow {
+  color: var(--text);
+}
+.stepNow::before {
+  background: var(--blue) !important;
+  box-shadow: 0 0 0 4px var(--blue-100);
+}
+
+@media (max-width: 760px) {
+  .wrap {
+    padding: 24px 16px 64px;
+    gap: 36px;
+  }
+  .title {
+    font-size: 27px;
+  }
+  .hero {
+    grid-template-columns: 1fr;
+  }
+  .heroBtn {
+    grid-column: 1;
+    grid-row: auto;
+    margin-top: 10px;
+  }
+  .goal {
+    grid-template-columns: 1fr;
+  }
+  .cell {
+    width: 20px;
+    height: 20px;
+  }
+  .wall {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    padding: 18px;
+    margin: 0 -16px;
+    border-radius: 0;
+  }
+  .cards {
+    grid-template-columns: 1fr;
+  }
+  .formRow,
+  .modes {
+    grid-template-columns: 1fr;
+  }
+  .projectorCard {
+    padding: 28px 20px 22px;
+  }
+}
+
+/* 검수 대기 안내 */
+.reviewBanner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: -16px;
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: var(--blue-50);
+  box-shadow: inset 0 0 0 1.5px var(--blue-100);
+}
+.reviewBanner b {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--blue);
+}
+.reviewBanner p {
+  margin-top: 2px;
+  font-size: 13.5px;
+  color: var(--gray-600);
+}
+/* 루브릭 보기 */
+.rubric {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 12px 0 14px;
+}
+.rubric li {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+.rubric b {
+  font-size: 15px;
+  font-weight: 800;
+}
+.rubricAsk {
+  color: var(--blue);
+  font-weight: 600;
+}
+.rubric span[data-tone] {
+  color: var(--gray-600);
+  padding-left: 10px;
+  box-shadow: inset 3px 0 0 var(--tone);
+}
+
+/* 막 만든 과제: 다음 할 일은 QR 보여 주기 */
+.shareBanner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: -16px;
+  padding: 20px 22px;
+  border-radius: 18px;
+  background: var(--blue-50);
+  box-shadow: inset 0 0 0 1.5px var(--blue-100);
+}
+.shareBanner b {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--blue);
+}
+.shareBanner p {
+  margin-top: 4px;
+  font-size: 13.5px;
+  color: var(--gray-600);
+  max-width: 560px;
+}
+@media (max-width: 640px) {
+  .shareBanner,
+  .reviewBanner {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+/* 링크 복사 확인: 윗줄 아래에 잠깐 뜬다(버튼 자리를 밀지 않게) */
+.copyFlash {
+  position: absolute;
+  right: 28px;
+  top: calc(100% + 8px);
+  white-space: nowrap;
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--gray-100), 0 10px 24px -14px rgba(24, 32, 44, 0.45);
+  pointer-events: none;
+}
+@media (max-width: 640px) {
+  .copyFlash {
+    right: 16px;
+  }
+}
+@media (max-width: 640px) {
+  /* 휴대폰 윗줄은 QR 하나만: 링크 복사는 QR 창과 첫 안내에 있다 */
+  .topActions .topCopy {
+    display: none;
+  }
+}
+.projectorBtns {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+/* QR 창이 휴대폰 폭을 넘지 않게 */
+.projectorCard {
+  max-height: 100%;
+  overflow-y: auto;
+}
+.projectorCard > div[role="img"] {
+  width: min(340px, 100%) !important;
+  height: auto !important;
+  aspect-ratio: 1;
+}
+.projectorCard > div[role="img"] svg {
+  width: 100%;
+  height: 100%;
+}
+@media (max-width: 640px) {
+  .projector {
+    padding: 16px;
+  }
+  .projectorCard {
+    width: 100%;
+    padding: 28px 20px 24px;
+    border-radius: 22px;
+  }
+  .projectorCard h2 {
+    font-size: 22px;
+  }
+}

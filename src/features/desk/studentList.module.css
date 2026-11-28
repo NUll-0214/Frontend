@@ -1,0 +1,417 @@
+/* 과제 화면 "학생" 탭의 한 줄 표 조각(프론트 이슈 #36). 색·글꼴은 global.css 토큰만 쓴다. */
+
+/* ── 요약 띠 ─────────────────────────────── */
+.strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.stripItem {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 7px;
+  min-height: 46px;
+  padding: 11px 16px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--gray-50);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.15s var(--ease);
+}
+
+.stripItem:hover {
+  background: var(--gray-100);
+}
+
+.stripItem:focus-visible,
+.stripGo:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.stripLabel {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gray-600);
+  white-space: nowrap;
+}
+
+.stripNum {
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.stripBar {
+  align-self: center;
+  display: block;
+  width: 64px;
+  height: 5px;
+  margin-left: 2px;
+  border-radius: 3px;
+  background: var(--gray-200);
+  overflow: hidden;
+}
+
+.stripBar i {
+  display: block;
+  height: 100%;
+  background: var(--blue);
+}
+
+.stripGo {
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  margin-left: auto;
+  padding: 0 12px 0 14px;
+  border-radius: 9px;
+  background: var(--blue);
+  color: var(--bg);
+  font-size: 13.5px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.15s var(--ease);
+}
+
+.stripGo:hover {
+  background: var(--blue-600);
+}
+
+/* ── 판정 칩: 교수 판단 = 색 채움, AI 제안 = 테두리만 ───────────── */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 24px;
+  padding: 0 9px 0 7px;
+  border-radius: 12px;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tone) 38%, transparent);
+  color: var(--tone);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.chipMine {
+  background: var(--tone-50);
+  box-shadow: none;
+  font-weight: 800;
+}
+
+.none {
+  color: var(--gray-200);
+}
+
+/* ── 이름 옆 대면 확인 표시 ───────────────── */
+.checkMark {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-left: 6px;
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 1px var(--gray-200);
+  color: var(--gray-600);
+  vertical-align: middle;
+}
+
+.checkMark svg {
+  width: 13px;
+  height: 13px;
+}
+
+/* ── 학생이 한 말: 인용 한 줄 ──────────────── */
+.quote {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.quoteNum {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  background: var(--gray-100);
+  color: var(--gray-600);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.quoteText {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13.5px;
+  color: var(--gray-600);
+}
+
+/* ── 점수·판단 점 ─────────────────────────── */
+.score {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 5px;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.scoreFinal {
+  font-weight: 800;
+  color: var(--text);
+}
+
+.scoreTemp {
+  font-weight: 600;
+  color: var(--gray-400);
+  border-bottom: 1.5px dashed var(--gray-200);
+}
+
+.rank {
+  font-size: 12px;
+  color: var(--gray-600);
+}
+
+.dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.dots i {
+  display: block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gray-200);
+}
+
+.dots i[data-on] {
+  background: var(--blue);
+}
+
+/* ── 표 아래 범례 ─────────────────────────── */
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 18px;
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--gray-600);
+}
+
+.legend > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.legend .scoreTemp {
+  font-size: 13px;
+}
+
+/* ── 줄을 펼친 미리 보기 ─────────────────── */
+.preview {
+  display: grid;
+  grid-template-columns: repeat(var(--q, 3), minmax(0, 1fr)) auto;
+  gap: 10px;
+  padding: 2px 20px 14px;
+  animation: previewIn 0.2s var(--ease) both;
+}
+
+@keyframes previewIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  min-height: 104px;
+  padding: 10px 12px 12px;
+  border-radius: 12px;
+  background: var(--bg);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.cardHead {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding-right: 30px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--gray-600);
+}
+
+.cardSummary {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12.5px;
+  color: var(--gray-600);
+}
+
+.cardSummary b {
+  margin-right: 2px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--gray-400);
+}
+
+.cardQuote {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  color: var(--text);
+  word-break: keep-all;
+}
+
+.cardWait {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 4px;
+}
+
+.play {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--gray-50);
+  cursor: pointer;
+}
+
+.play::after {
+  content: "";
+  margin-left: 2px;
+  border-left: 7px solid var(--text);
+  border-top: 4.5px solid transparent;
+  border-bottom: 4.5px solid transparent;
+}
+
+.play:hover {
+  background: var(--gray-100);
+}
+
+.play:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.playOn {
+  background: var(--blue-50);
+}
+
+.playOn::after {
+  width: 8px;
+  height: 9px;
+  margin: 0;
+  border: 0;
+  border-left: 2.5px solid var(--blue);
+  border-right: 2.5px solid var(--blue);
+}
+
+.previewAction {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 4px;
+}
+
+.previewAction .stripGo {
+  flex: none;
+  align-self: stretch;
+  justify-content: center;
+  margin-left: 0;
+}
+
+.previewHint {
+  font-size: 12px;
+  color: var(--gray-600);
+  white-space: nowrap;
+}
+
+.previewError {
+  grid-column: 1 / -2;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 104px;
+  font-size: 13.5px;
+}
+
+.previewError p {
+  margin: 0;
+}
+
+@media (max-width: 900px) {
+  .stripItem {
+    flex: 1 1 auto;
+    padding: 10px 12px;
+  }
+  .stripGo {
+    flex: 1 1 100%;
+    justify-content: center;
+    margin-left: 0;
+  }
+  .preview {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 10px;
+  }
+  .card {
+    min-height: 0;
+  }
+  .previewError {
+    grid-column: 1;
+    min-height: 0;
+  }
+  .previewHint {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stripItem,
+  .stripGo {
+    transition: none;
+  }
+  .preview {
+    animation: none;
+  }
+}

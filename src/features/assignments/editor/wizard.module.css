@@ -1,0 +1,1118 @@
+/* 과제 만들기 마법사: 한 번에 한 가지, 아래에 늘 같은 자리의 버튼 */
+.wizard {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.steps {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 720px;
+  margin: 28px auto 0;
+  padding: 0 24px;
+}
+.steps::before {
+  content: "";
+  position: absolute;
+  left: 52px;
+  right: 52px;
+  top: 15px;
+  height: 2px;
+  background: var(--gray-100);
+}
+.stepBar {
+  position: absolute;
+  left: 52px;
+  top: 15px;
+  height: 2px;
+  max-width: calc(100% - 104px);
+  background: var(--blue);
+  transition: width 0.4s var(--ease);
+}
+.stepDot {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 64px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--gray-400);
+}
+/* 아직 갈 수 없는 단계: 눌리는 모양을 내지 않는다("다음"으로 간다) */
+.stepDot[aria-disabled="true"] {
+  cursor: default;
+}
+.stepDot i {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-style: normal;
+  font-size: 13px;
+  font-weight: 800;
+  background: #fff;
+  box-shadow: inset 0 0 0 2px var(--gray-200);
+  transition: background 0.2s var(--ease), box-shadow 0.2s var(--ease), color 0.2s;
+}
+.stepOn {
+  color: var(--text);
+}
+.stepOn i {
+  background: var(--blue);
+  color: #fff;
+  box-shadow: 0 0 0 5px var(--blue-50);
+}
+.stepDone {
+  color: var(--gray-600);
+}
+.stepDone i {
+  background: var(--blue-50);
+  color: var(--blue);
+  box-shadow: inset 0 0 0 2px var(--blue-100);
+}
+.body {
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 36px 32px 140px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  animation: stepIn 0.35s var(--ease) both;
+}
+@keyframes stepIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+.lead {
+  max-width: 720px;
+  margin-bottom: 6px;
+}
+.lead h1 {
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.25;
+}
+.lead p {
+  margin-top: 8px;
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: var(--gray-600);
+}
+.grid2 {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 12px;
+}
+.area {
+  height: auto;
+  padding: 12px 14px;
+  line-height: 1.65;
+  resize: vertical;
+}
+.textBtn {
+  align-self: flex-start;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--blue);
+}
+.busy {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--blue);
+}
+.error {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--no);
+}
+/* 칸 아래 한 문장(한도 안내·저장 때 막힌 칸): 공용 Field 오류 문장과 같은 모양 */
+.note {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--no);
+}
+.rubric .note {
+  padding: 4px 10px 0;
+}
+.rubricTitle .note {
+  grid-column: 2;
+}
+.more .note {
+  margin-top: 6px;
+}
+.subLabel {
+  margin-top: 12px;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+/* ── 루브릭 표 ── */
+.rubric {
+  border-radius: 20px;
+  box-shadow: inset 0 0 0 1px var(--gray-200);
+  overflow: hidden;
+}
+/* 열 너비는 고정(글 길이에 따라 줄 높이만 달라진다) */
+.rubricHead,
+.rubricRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) repeat(3, minmax(0, 1fr));
+}
+.rubricHead {
+  background: var(--gray-25);
+  border-bottom: 1px solid var(--gray-200);
+}
+.rubricHead span {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 12px 14px;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--gray-600);
+}
+.rubricHead span[data-tone] b {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13.5px;
+  color: var(--tone);
+}
+.rubricHead span[data-tone] b svg {
+  flex: none;
+}
+.rubricHead small {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--gray-400);
+}
+.rubricRow + .rubricRow {
+  border-top: 1px solid var(--gray-100);
+}
+.rubricTitle,
+.rubricCell {
+  position: relative;
+  padding: 10px;
+}
+.rubricCell {
+  border-left: 1px solid var(--gray-100);
+}
+.rubricTitle {
+  display: grid;
+  grid-template-columns: 26px 1fr;
+  gap: 8px;
+  align-items: start;
+}
+.rubricNo {
+  width: 26px;
+  height: 26px;
+  margin-top: 6px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  background: var(--text);
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 800;
+}
+.rubricTitle button {
+  grid-column: 2;
+  justify-self: start;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--gray-400);
+}
+.rubricTitle button:hover {
+  color: var(--no);
+}
+/* 평소에는 읽는 글: 테두리 없이 글 길이만큼 높이. 누르면 그 칸만 고치는 모양(아래 :focus). */
+.rubric textarea {
+  display: block;
+  width: 100%;
+  min-height: 3.2em;
+  field-sizing: content;
+  border: 0;
+  border-radius: 10px;
+  padding: 8px 10px;
+  background: transparent;
+  font-size: 14px;
+  line-height: 1.55;
+  resize: none;
+  cursor: text;
+  transition: background 0.15s var(--ease), box-shadow 0.15s var(--ease);
+}
+.rubric textarea::placeholder {
+  color: var(--gray-400);
+}
+/* 빈 칸: 점선(글자 "n칸 남음"과 함께). 한도에 닿은 칸: 빨간 선(칸 아래 한도 문장과 함께). */
+.rubricTitle[data-empty] textarea,
+.rubricCell[data-empty] textarea {
+  outline: 1.5px dashed var(--gray-400);
+  outline-offset: -1.5px;
+}
+.rubricTitle[data-empty] textarea:focus,
+.rubricCell[data-empty] textarea:focus {
+  outline: none;
+}
+.rubricTitle[data-full] textarea,
+.rubricCell[data-full] textarea,
+.rubric textarea[aria-invalid="true"] {
+  box-shadow: inset 0 0 0 1.5px var(--no);
+}
+/* 좁은 화면에서 칸 위에 붙는 수준 이름(넓은 화면은 표 머리가 맡는다) */
+.cellLevel {
+  display: none;
+  align-items: center;
+  gap: 5px;
+  margin: 0 0 4px 10px;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--tone);
+}
+.cellLevel svg {
+  flex: none;
+}
+/* 기준마다 남은 칸: "다 적음 / n칸 남음" */
+.rubricLeft {
+  grid-column: 2;
+  justify-self: start;
+  padding: 1px 7px;
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 1px var(--gray-200);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--gray-600);
+  white-space: nowrap;
+}
+.rubricLeft[data-done] {
+  box-shadow: none;
+  padding-left: 0;
+  color: var(--ok);
+}
+.rubricTitle textarea {
+  font-weight: 700;
+  font-size: 14.5px;
+}
+.rubric textarea:hover {
+  background: var(--gray-25);
+}
+.rubric textarea:focus {
+  outline: none;
+  background: #fff;
+  box-shadow: inset 0 0 0 2px var(--blue);
+  cursor: text;
+}
+.rubricCell textarea:focus {
+  box-shadow: inset 0 0 0 2px var(--tone);
+}
+.rubricAdd {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  width: 100%;
+  padding: 14px 18px;
+  border-top: 1px solid var(--gray-100);
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--blue);
+  text-align: left;
+}
+.rubricAdd small {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--gray-400);
+}
+.rubricAdd:hover {
+  background: var(--blue-50);
+}
+/* 배점 칸(백엔드 #23): 표의 오른쪽 끝 좁은 칸 + 표 아래 합계 */
+.rubricWeighted .rubricHead,
+.rubricWeighted .rubricRow {
+  grid-template-columns: minmax(0, 1.25fr) repeat(3, minmax(0, 1fr)) 92px;
+}
+.rubricWeight {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 4px;
+  padding: 14px 10px 10px;
+  border-left: 1px solid var(--gray-100);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--gray-600);
+}
+.rubricWeight > span:last-child {
+  padding-top: 8px;
+}
+.weightLabel {
+  display: none;
+}
+.rubricWeight input {
+  width: 52px;
+  height: 36px;
+  padding: 0 6px;
+  border: 1px solid var(--gray-200);
+  border-radius: 8px;
+  background: var(--bg);
+  font: inherit;
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--text);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.rubricWeight input:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--blue);
+}
+.rubricWeight input[aria-invalid="true"] {
+  border-color: var(--no);
+}
+.weightSum {
+  margin-top: 10px;
+  padding-right: 14px;
+  text-align: right;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--gray-600);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── 묻는 방식 ── */
+/* 묻는 방식(이슈 #31): 기준 탭 + 지금 기준의 루브릭(읽기만) + 출제 틀 */
+.bpStep {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.bpTabs {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+.bpTab {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  column-gap: 8px;
+  row-gap: 2px;
+  align-items: center;
+  min-width: 0;
+  padding: 10px 12px;
+  border-radius: 14px;
+  text-align: left;
+  box-shadow: inset 0 0 0 1.5px var(--gray-200);
+  transition: box-shadow 0.15s var(--ease), background 0.15s var(--ease);
+}
+.bpTab:hover {
+  box-shadow: inset 0 0 0 1.5px var(--gray-400);
+}
+.bpTab[aria-selected="true"] {
+  background: var(--blue-50);
+  box-shadow: inset 0 0 0 2px var(--blue);
+}
+.bpTab:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+.bpTabNo {
+  grid-row: 1 / 3;
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  background: var(--text);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+}
+.bpTabTitle {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+.bpTabState {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--gray-600);
+}
+.bpTab[data-filled] .bpTabState {
+  color: var(--ok);
+}
+.bpTab[data-bad] .bpTabState {
+  color: var(--no);
+}
+.bpPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  animation: stepIn 0.25s var(--ease) both;
+}
+/* 지금 기준의 루브릭(읽기만): 무엇을 가려내려는 질문인지 보면서 적게 */
+.bpRubric {
+  padding: 16px 20px;
+  border-radius: 20px;
+  background: var(--gray-25);
+  box-shadow: inset 0 0 0 1px var(--gray-200);
+}
+.bpRubricTitle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.bpRubricTitle span {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  background: var(--text);
+  color: #fff;
+  font-size: 13px;
+}
+.bpLevels {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.bpLevels dt {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--tone);
+}
+.bpLevels dd {
+  margin-top: 2px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text);
+}
+.bp {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.75fr);
+  border-radius: 24px;
+  box-shadow: inset 0 0 0 1px var(--gray-200);
+  overflow: hidden;
+}
+.bpForm {
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+/* 질문을 직접 쓸 때 각도 묶음: 자리는 그대로 두고 보이지 않게(기준을 넘겨도 높이가 같다) */
+.q[data-off] {
+  visibility: hidden;
+}
+.seg {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 4px;
+  border-radius: 14px;
+  background: var(--gray-50);
+}
+.seg button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  padding: 9px 12px;
+  border-radius: 11px;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--gray-600);
+  text-align: left;
+}
+.seg button small {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--gray-400);
+}
+.seg button[aria-checked="true"] {
+  background: #fff;
+  color: var(--text);
+  box-shadow: 0 1px 4px rgba(24, 32, 44, 0.12);
+}
+.q {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.q > span {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--gray-600);
+}
+.q textarea,
+.more input {
+  width: 100%;
+  border: 0;
+  border-radius: 14px;
+  padding: 12px 14px;
+  font-size: 15px;
+  line-height: 1.55;
+  background: #fff;
+  box-shadow: inset 0 0 0 1.5px var(--gray-200);
+  resize: vertical;
+}
+.q textarea:focus,
+.more input:focus {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--blue);
+}
+.focus {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+.focus button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 12px;
+  border-radius: 12px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--gray-600);
+  box-shadow: inset 0 0 0 1.5px var(--gray-200);
+}
+.focus button:hover {
+  box-shadow: inset 0 0 0 1.5px var(--gray-400);
+}
+.focus button[aria-pressed="true"] {
+  color: var(--blue);
+  background: var(--blue-50);
+  box-shadow: inset 0 0 0 2px var(--blue);
+}
+.lens {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+.lens button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  text-align: left;
+  box-shadow: inset 0 0 0 1.5px var(--gray-200);
+}
+.lens button b {
+  font-size: 13.5px;
+  font-weight: 800;
+}
+.lens button small {
+  font-size: 11.5px;
+  color: var(--gray-400);
+  font-weight: 600;
+}
+.lens button:hover {
+  box-shadow: inset 0 0 0 1.5px var(--gray-400);
+}
+.lens button[aria-pressed="true"] {
+  background: var(--text);
+  box-shadow: none;
+}
+.lens button[aria-pressed="true"] b {
+  color: #fff;
+}
+.lens button[aria-pressed="true"] small {
+  color: #c6cdd8;
+}
+.more summary {
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--gray-600);
+}
+.more input {
+  margin-top: 8px;
+}
+
+/* 학생 화면 예시 */
+.bpPreview {
+  margin: 0;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: var(--desk);
+}
+.bpPreview figcaption {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--gray-600);
+}
+.mini {
+  position: relative;
+  display: grid;
+  grid-template-columns: 0.8fr 1fr;
+  align-items: center;
+  gap: 10px;
+}
+.miniPaper {
+  filter: drop-shadow(0 10px 18px rgba(24, 32, 44, 0.18));
+}
+.miniSvg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.miniBlock rect:first-child {
+  fill: transparent;
+  stroke: transparent;
+  transition: fill 0.3s var(--ease), stroke 0.3s var(--ease);
+}
+.miniBlock .miniLine,
+.miniBlock .miniCell {
+  fill: #d3d9e2;
+}
+.miniLine {
+  fill: #d3d9e2;
+}
+.miniCell {
+  fill: #e6eaf0;
+}
+.miniChart {
+  stroke: #9aa3b0;
+}
+.miniBlock[data-on] rect:first-child {
+  fill: rgba(46, 91, 255, 0.1);
+  stroke: var(--blue);
+  stroke-width: 1.6;
+}
+.miniBlock[data-on] .miniChart {
+  stroke: var(--blue);
+}
+.miniCard {
+  position: relative;
+  background: #fff;
+  border-radius: 14px;
+  padding: 12px 12px 10px;
+  box-shadow: 0 12px 28px -14px rgba(24, 32, 44, 0.4);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.miniCard::before {
+  content: "";
+  position: absolute;
+  left: -14px;
+  top: 32px;
+  width: 14px;
+  height: 2px;
+  background: var(--blue);
+}
+.miniCard small {
+  font-size: 10.5px;
+  font-weight: 800;
+  color: var(--blue);
+}
+.miniCard p {
+  font-size: 12.5px;
+  font-weight: 800;
+  line-height: 1.45;
+  letter-spacing: -0.02em;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+  overflow: hidden;
+}
+.miniRec {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  padding: 3px 8px;
+  border-radius: 8px;
+  background: var(--blue-50);
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--blue);
+}
+.miniRec i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--no);
+}
+.bpNote {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--gray-600);
+}
+
+/* ── 응시 방식 ── */
+.modes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.mode {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 22px;
+  border-radius: 22px;
+  text-align: left;
+  box-shadow: inset 0 0 0 1.5px var(--gray-200);
+  transition: box-shadow 0.15s var(--ease), background 0.15s var(--ease);
+}
+.mode:hover {
+  box-shadow: inset 0 0 0 1.5px var(--gray-400);
+}
+.modeOn,
+.modeOn:hover {
+  background: var(--blue-50);
+  box-shadow: inset 0 0 0 2px var(--blue);
+}
+.mode em {
+  font-style: normal;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--blue);
+  background: #fff;
+  border-radius: 999px;
+  padding: 2px 9px;
+  box-shadow: inset 0 0 0 1px var(--blue-100);
+}
+.mode b {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+.mode small {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--gray-600);
+}
+.flow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0;
+}
+.flowStep {
+  display: inline-flex;
+  align-items: center;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--gray-600);
+  background: #fff;
+  border-radius: 8px;
+  padding: 5px 10px;
+  box-shadow: inset 0 0 0 1px var(--gray-200);
+}
+.flowStep i {
+  display: inline-block;
+  width: 18px;
+  height: 2px;
+  margin: 0 -10px 0 10px;
+  background: var(--gray-200);
+}
+.flowStep + .flowStep {
+  margin-left: 18px;
+}
+.flowProf {
+  color: #fff;
+  background: var(--blue);
+  box-shadow: none;
+}
+.exam {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+/* 응시 방식 카드 네 개(좁은 화면에서는 아래 미디어 쿼리가 한 줄씩으로 바꾼다) */
+.examFour {
+  grid-template-columns: repeat(4, 1fr);
+}
+.exam button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  text-align: left;
+  box-shadow: inset 0 0 0 1.5px var(--gray-200);
+}
+.exam button b {
+  font-size: 15px;
+  font-weight: 800;
+}
+.exam button small {
+  font-size: 12.5px;
+  color: var(--gray-600);
+}
+.exam button[aria-pressed="true"],
+.exam button[aria-checked="true"] {
+  background: var(--blue-50);
+  box-shadow: inset 0 0 0 2px var(--blue);
+}
+/* 끌 수 없는 선택(전체 녹화의 "카메라와 목소리"): 켜진 모양 그대로, 누를 수 없다는 것만 */
+.exam button[aria-disabled="true"] {
+  cursor: default;
+}
+/* 전체 녹화 설명: 아래 버튼 줄의 안내 문장과 같은 글자(좁은 화면에서도 보인다) */
+.recordHint {
+  font-size: 13.5px;
+  color: var(--gray-600);
+}
+
+/* 고를 수 없는 선택: 흐리게 + 아래 한 줄 이유 */
+.exam button[role="radio"][aria-disabled="true"],
+.exam button[data-off] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.lockWhy {
+  font-size: 13px;
+  color: var(--gray-600);
+}
+/* 응시 방식(이슈 #31): 질문 셋(왼쪽) + 고른 결과 요약(오른쪽, 좁은 화면은 아래) */
+.examStep {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(260px, 0.75fr);
+  gap: 20px;
+  align-items: start;
+}
+.examQs {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  min-width: 0;
+}
+.examQ {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.examQHead {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.examQHead span {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  background: var(--text);
+  color: #fff;
+  font-size: 13px;
+}
+.examQSub {
+  margin-top: -4px;
+  font-size: 13.5px;
+  color: var(--gray-600);
+}
+.examQ .subLabel {
+  margin-top: 4px;
+}
+.examSummary {
+  position: sticky;
+  top: 16px;
+  border-radius: 24px;
+}
+.examSummary dl {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.examSummary dt {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--gray-600);
+}
+.examSummary dd {
+  margin-top: 2px;
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--text);
+}
+
+/* ── 아래 버튼 줄 ── */
+.foot {
+  position: fixed;
+  /* 교수 화면 틀 안에서는 사이드바 폭만큼 비켜 선다(틀 밖에서는 0). */
+  left: var(--shell-side, 0px);
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid var(--gray-100);
+}
+.footIn {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 14px 32px calc(14px + env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.footHint {
+  font-size: 13.5px;
+  color: var(--gray-600);
+}
+.footBtns {
+  display: flex;
+  gap: 8px;
+  flex: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .body,
+  .bpPanel {
+    animation: none;
+  }
+}
+@media (max-width: 860px) {
+  .body {
+    padding: 24px 16px 160px;
+  }
+  .lead h1 {
+    font-size: 26px;
+  }
+  .grid2,
+  .modes,
+  .exam,
+  .bp,
+  .examStep,
+  .bpLevels {
+    grid-template-columns: 1fr;
+  }
+  .examSummary {
+    position: static;
+  }
+  /* 기준 탭: 좁으면 번호와 상태만 한 줄로(이름은 아래 루브릭 칸에 있다) */
+  .bpTab {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 8px 4px;
+    text-align: center;
+  }
+  .bpTabTitle {
+    display: none;
+  }
+  .rubricHead {
+    display: none;
+  }
+  /* 좁은 화면: 기준 하나가 카드 하나(기준 문장 → 세 수준 → 배점) */
+  .rubric {
+    border-radius: 0;
+    box-shadow: none;
+    overflow: visible;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .rubricRow,
+  .rubricWeighted .rubricRow {
+    grid-template-columns: 1fr;
+    border-radius: 16px;
+    box-shadow: inset 0 0 0 1px var(--gray-200);
+    overflow: hidden;
+  }
+  .rubricRow + .rubricRow {
+    border-top: 0;
+  }
+  .rubricAdd {
+    border: 1px dashed var(--gray-200);
+    border-radius: 16px;
+  }
+  .cellLevel {
+    display: inline-flex;
+  }
+  .rubricWeight {
+    justify-content: flex-start;
+    align-items: center;
+    padding: 8px 14px 10px;
+    border-left: 0;
+    border-top: 1px dashed var(--gray-100);
+  }
+  .rubricWeight > span:last-child {
+    padding-top: 0;
+  }
+  .weightLabel {
+    display: inline;
+    margin-right: 6px;
+  }
+  .rubricCell {
+    border-left: 0;
+    border-top: 1px dashed var(--gray-100);
+    box-shadow: inset 3px 0 0 var(--tone);
+  }
+  .focus,
+  .lens {
+    grid-template-columns: 1fr 1fr;
+  }
+  .footIn {
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+  }
+  .footHint {
+    display: none;
+  }
+  .steps::before,
+  .stepBar {
+    left: 40px;
+  }
+}
+
+.miniWhere {
+  font-size: 11.5px !important;
+  font-weight: 800;
+  color: var(--blue);
+}
+.miniAsk {
+  margin-top: -4px;
+  font-weight: 700 !important;
+  color: var(--text);
+}
+.miniAsk::before {
+  content: "이 방향으로 물어요 · ";
+  color: var(--gray-400);
+  font-weight: 700;
+}
+.rubricTitle {
+  grid-template-rows: auto 1fr;
+}

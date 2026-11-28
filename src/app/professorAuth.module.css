@@ -1,0 +1,25 @@
+/* 교수 인증 안내: 화면 위쪽 가운데에 떠 있는 작은 카드. 새 색·글꼴 없이 기존 토큰만 쓴다. */
+.prompt {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 50;
+  width: min(420px, calc(100% - 32px));
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--r-card);
+  box-shadow: var(--shadow-float);
+  padding: 20px;
+}
+
+.form {
+  display: grid;
+  gap: 12px;
+}
+
+.title {
+  margin: 0;
+  font-weight: 700;
+}

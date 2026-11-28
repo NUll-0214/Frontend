@@ -1,0 +1,509 @@
+/*
+ * 쫑이(면접관 캐릭터, 후보 B)의 뼈대와 움직임.
+ * 그림 좌표는 512 기준이고, 귀뿌리·어깨·눈·입의 관절은 저마다 (0,0)에 있어 그 점을 축으로 돈다.
+ * 기분이 바뀌면 자세(transform)가 0.22초에 걸쳐 옮겨 가고, 숨·깜빡임·귀 털기는 따로 돈다.
+ * 소리 크기(--lv 0~1)는 들을 때 귀, 물을 때 입을 움직인다.
+ */
+.zz {
+  --lv: 0;
+  --look-x: 0px;
+  --look-y: 0px;
+  --ease-zz: cubic-bezier(0.3, 0.7, 0.3, 1);
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  overflow: visible;
+}
+
+/* ── 색 ── */
+.frame {
+  fill: var(--blue-50, #edf2ff);
+}
+.ink {
+  fill: #141e3f;
+}
+.cheek {
+  fill: #ffc0c9;
+}
+.brow {
+  fill: #141e3f;
+  stroke: #141e3f;
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+}
+.lash {
+  fill: #141e3f;
+}
+.eyeSmile {
+  fill: none;
+  stroke: #141e3f;
+  stroke-linecap: round;
+  stroke-width: 5.6;
+  opacity: 0;
+}
+.mouthLine {
+  fill: none;
+  stroke: #c0304b;
+  stroke-width: 3.6;
+  stroke-linecap: round;
+}
+.mouthFill {
+  fill: #b93f56;
+  stroke: #b93f56;
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+/* 눈꺼풀: 눈 위쪽 끝에서 아래로 내려와 덮는다 */
+.lid {
+  fill: #fbfbff;
+  transform-origin: 0 -28.5px;
+  transform: scaleY(0);
+}
+.pads {
+  fill: #ff9daa;
+  opacity: 0;
+}
+.dotsPill {
+  fill: #fff;
+  stroke: #d9e3ff;
+  stroke-width: 2;
+}
+.dot {
+  fill: #2e5bff;
+}
+
+/* ── 자세가 바뀔 때: 튀지 않고 옮겨 간다 ── */
+.ear,
+.arm,
+.limb,
+.head,
+.pupil,
+.brow,
+.eyeOpen,
+.eyeSmile,
+.cheek,
+.mSmile,
+.mHum,
+.mOpen,
+.pads,
+.armSwing {
+  transition:
+    transform 0.22s var(--ease-zz),
+    opacity 0.18s ease-out,
+    fill 0.18s ease-out;
+}
+/* 팔은 크게 도니까 조금 더 천천히 */
+.arm,
+.limb {
+  transition-duration: 0.3s;
+}
+
+/* ── 늘: 숨쉬기, 깜빡임, 귀 털기 ── */
+.body {
+  transform-origin: 260px 476px;
+  animation: zzBreathe 3.8s ease-in-out infinite;
+}
+.upper {
+  animation: zzBob 3.8s ease-in-out infinite;
+}
+@keyframes zzBreathe {
+  50% {
+    transform: scale(1.012, 1.018);
+  }
+}
+@keyframes zzBob {
+  50% {
+    transform: translateY(-1.8px);
+  }
+}
+.lid {
+  animation: zzLid 7.4s linear infinite;
+  animation-delay: var(--blink-delay, 0s);
+}
+.lash {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: zzLash 7.4s linear infinite;
+  animation-delay: var(--blink-delay, 0s);
+}
+/* 7.4초에 세 번: 한 번, 한 번, 그리고 연달아 두 번째(조금씩 어긋나 기계처럼 보이지 않는다) */
+@keyframes zzLid {
+  0%,
+  35%,
+  38%,
+  84%,
+  87%,
+  88%,
+  91%,
+  100% {
+    transform: scaleY(0);
+  }
+  36.3%,
+  85.3%,
+  89.3% {
+    transform: scaleY(1);
+  }
+}
+@keyframes zzLash {
+  0%,
+  35%,
+  38%,
+  84%,
+  87%,
+  88%,
+  91%,
+  100% {
+    transform: none;
+  }
+  36.3%,
+  85.3%,
+  89.3% {
+    transform: translateY(27px) scaleY(-0.4);
+  }
+}
+/* 스카프: 숨에 맞춰 아주 조금 흔들리고, 매듭 꼬리는 팔랑인다 */
+.scarf {
+  transform-origin: 260px 366px;
+  animation: zzSway 3.8s ease-in-out infinite;
+}
+.knot {
+  transform-origin: 306px 382px;
+  animation: zzFlutter 3.8s ease-in-out infinite;
+}
+@keyframes zzSway {
+  50% {
+    transform: rotate(0.8deg);
+  }
+}
+@keyframes zzFlutter {
+  30% {
+    transform: rotate(-4deg);
+  }
+  65% {
+    transform: rotate(3deg);
+  }
+}
+.earTwitch {
+  animation: zzTwitch 6.3s ease-in-out infinite;
+  animation-delay: var(--blink-delay, 0s);
+}
+.earR .earTwitch {
+  animation-duration: 8.9s;
+}
+@keyframes zzTwitch {
+  0%,
+  86%,
+  100% {
+    transform: rotate(0deg);
+  }
+  89% {
+    transform: rotate(-5deg);
+  }
+  92.5% {
+    transform: rotate(2.5deg);
+  }
+  96% {
+    transform: rotate(-1deg);
+  }
+}
+
+/* ── 기본(idle): 귀를 살짝 내려놓고 웃는다 ── */
+.ear {
+  transform: scaleY(0.97);
+}
+.head {
+  transform-origin: 260px 372px;
+}
+/* 눈동자: 왼눈은 안쪽(코 쪽)에 여백이 없어 덜 움직인다 */
+.pupilL {
+  transform: translate(calc(var(--look-x) * 0.4), var(--look-y));
+}
+.pupilR {
+  transform: translate(calc(var(--look-x) * -1), var(--look-y));
+}
+/* 팔: --reach만큼 뻗는다(1 = 내린 길이). 손바닥 젤리는 손끝을 따라간다 */
+.arm {
+  --reach: 1;
+  --girth: 1;
+}
+.limb {
+  transform: scale(var(--girth), var(--reach));
+}
+.pads {
+  transform: translateY(calc((var(--reach) - 1) * 46px));
+}
+.mHum,
+.mOpen {
+  opacity: 0;
+}
+.mOpen {
+  transform: scaleY(0.2);
+}
+
+/* ── 들을 때(listen): 귀가 쫑긋. 학생 목소리가 클수록 더 곧게, 더 길게 선다 ── */
+.zz_listen .ear {
+  transform: rotate(calc(0.5deg + var(--lv) * 1.5deg)) scaleY(calc(1.03 + var(--lv) * 0.1));
+  transition-duration: 0.14s;
+}
+.zz_listen .head {
+  transform: rotate(-3deg);
+}
+.zz_listen .eyeOpen {
+  transform: scale(1.04);
+}
+.zz_listen .brow {
+  transform: translateY(-3px);
+}
+.zz_listen .mSmile {
+  transform: scale(0.86);
+}
+.zz_listen .armR {
+  --reach: 1.55;
+  --girth: 1.08;
+  transform: rotate(110deg);
+}
+
+/* ── 물을 때(ask): 소리 크기만큼 입이 벌어지고, 한 손을 들어 까딱인다 ── */
+.zz_ask .ear {
+  transform: rotate(-1deg);
+}
+.zz_ask .brow {
+  transform: translateY(-2px);
+}
+/* 소리가 없으면 웃는 입, 소리가 나면 벌린 입으로 넘어간다 */
+.zz_ask .mSmile {
+  opacity: clamp(0, calc(1 - var(--lv) * 7), 1);
+  transition-duration: 0.09s;
+}
+.zz_ask .mOpen {
+  opacity: clamp(0, calc(var(--lv) * 7), 1);
+  transform: scale(calc(0.64 + var(--lv) * 0.26), calc(0.36 + var(--lv) * 0.74));
+  transition-duration: 0.09s;
+}
+/* 소리 크기를 못 받으면(getLevel 없음) 말하는 박자로 혼자 움직인다: 몇 마디 하고, 웃으며 잠깐 쉰다 */
+.zz_ask.zzAuto .mSmile {
+  animation: zzTalkRest 2.7s ease-in-out infinite;
+}
+.zz_ask.zzAuto .mOpen {
+  animation: zzTalk 2.7s ease-in-out infinite;
+}
+@keyframes zzTalkRest {
+  0%,
+  64%,
+  100% {
+    opacity: 1;
+  }
+  4%,
+  60% {
+    opacity: 0;
+  }
+}
+@keyframes zzTalk {
+  0%,
+  64%,
+  100% {
+    opacity: 0;
+    transform: scale(0.64, 0.36);
+  }
+  4% {
+    opacity: 1;
+    transform: scale(0.7, 0.45);
+  }
+  9% {
+    transform: scale(0.84, 0.8);
+  }
+  15% {
+    transform: scale(0.72, 0.42);
+  }
+  23% {
+    transform: scale(0.9, 1.05);
+  }
+  31% {
+    transform: scale(0.74, 0.5);
+  }
+  39% {
+    transform: scale(0.86, 0.9);
+  }
+  47% {
+    transform: scale(0.7, 0.4);
+  }
+  54% {
+    transform: scale(0.8, 0.7);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(0.66, 0.4);
+  }
+}
+.zz_ask .armL {
+  --reach: 0.9;
+  --girth: 1.1;
+  transform: rotate(118deg);
+}
+.zz_ask .armL .armSwing {
+  animation: zzGesture 2.7s ease-in-out infinite;
+}
+@keyframes zzGesture {
+  0%,
+  62%,
+  100% {
+    transform: rotate(0deg);
+  }
+  22% {
+    transform: rotate(7deg);
+  }
+  42% {
+    transform: rotate(-4deg);
+  }
+}
+
+/* ── 정리할 때(think): 위를 보고, 한쪽 귀가 기울고, 손을 턱에 댄다 ── */
+.zz_think {
+  --look-x: 5px;
+  --look-y: -3px;
+}
+.zz_think .earL {
+  transform: rotate(-1deg);
+}
+.zz_think .earR {
+  transform: rotate(-30deg) scaleY(0.95);
+}
+.zz_think .head {
+  transform: rotate(2.5deg);
+}
+.zz_think .browR {
+  transform: translateY(-5px);
+}
+.zz_think .mSmile {
+  opacity: 0;
+}
+.zz_think .mHum {
+  opacity: 1;
+}
+.zz_think .armL {
+  --reach: 1.05;
+  --girth: 1.08;
+  transform: rotate(183deg);
+}
+.dots {
+  transform-origin: 372px 236px;
+  animation: zzDotsIn 0.22s var(--ease-zz) both;
+}
+/* 작은 자리에서는 점이 보이도록 풍선을 키운다(오른쪽으로 조금 나온다) */
+.zz[data-size="small"] .dots {
+  transform: scale(1.7);
+}
+@keyframes zzDotsIn {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+.dot {
+  animation: zzDot 1.2s infinite;
+}
+.dot + .dot {
+  animation-delay: 0.15s;
+}
+.dot + .dot + .dot {
+  animation-delay: 0.3s;
+}
+@keyframes zzDot {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  30% {
+    transform: translateY(-5px);
+    opacity: 1;
+  }
+}
+
+/* ── 인사(wave): 손바닥을 보이며 세 번 흔들고 든 채로 쉰다 ── */
+.zz_wave .armL {
+  --reach: 1.8;
+  --girth: 1.15;
+  transform: rotate(96deg);
+}
+.zz_wave .armL .armSwing {
+  animation: zzWave 2.1s ease-in-out 0.25s 1 both;
+}
+.zz_wave .pads {
+  opacity: 1;
+}
+@keyframes zzWave {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  12%,
+  40%,
+  68% {
+    transform: rotate(17deg);
+  }
+  26%,
+  54%,
+  82% {
+    transform: rotate(-5deg);
+  }
+}
+.zz_wave:not(.zz_ask) .mSmile {
+  opacity: 0;
+}
+.zz_wave:not(.zz_ask) .mOpen {
+  opacity: 1;
+  transform: none;
+}
+
+/* ── 끄덕임(nod): 눈웃음으로 두 번 끄덕이고 두 손을 모은다 ── */
+.zz_nod .eyeOpen {
+  opacity: 0;
+}
+.zz_nod .eyeSmile {
+  opacity: 1;
+}
+.zz_nod .mSmile {
+  opacity: 1;
+  transform: scale(1.15);
+}
+.zz_nod .mHum,
+.zz_nod .mOpen {
+  opacity: 0;
+}
+.zz_nod .cheek {
+  fill: #ffb1bd;
+}
+.zz_nod .arm {
+  --reach: 0.82;
+  --girth: 1.05;
+  transform: translate(13px, 9.5px) rotate(-154deg);
+}
+.zz_nod .head {
+  animation: zzNod 1.5s ease-in-out 0.2s 1 both;
+}
+@keyframes zzNod {
+  0%,
+  46%,
+  100% {
+    transform: none;
+  }
+  22%,
+  70% {
+    transform: translateY(7px) scale(1.01, 0.985);
+  }
+}
+
+/* ── 움직임 줄이기: 되풀이를 모두 끄고 기분별 자세만 남긴다 ── */
+@media (prefers-reduced-motion: reduce) {
+  .zz {
+    /* 소리 크기를 따라 움직이지 않고 중간 자세로 둔다(컴포넌트가 넣는 값보다 먼저다) */
+    --lv: 0.4 !important;
+  }
+  .zz * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

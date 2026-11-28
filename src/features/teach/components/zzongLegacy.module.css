@@ -1,0 +1,147 @@
+/* 예전 쫑이(ZzongLegacy) 전용. 색은 놓이는 곳이 --pen·--pen-soft·--ink로 정하고, 없으면 기본 파랑을 쓴다. */
+.zz {
+  --lv: 0;
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.zz * {
+  transform-box: fill-box;
+}
+.zzShadow {
+  fill: rgba(16, 27, 61, 0.1);
+}
+.zzFur {
+  fill: var(--pen, #2e5bff);
+}
+.zzInner {
+  fill: var(--pen-soft, #a9bcff);
+}
+.zzCheek {
+  fill: #ff9db1;
+  opacity: 0.75;
+}
+.zzPupil {
+  fill: var(--ink, #101b3d);
+  transition: transform 0.3s;
+}
+.zzEyes {
+  transform-origin: center;
+  animation: blink 4.2s infinite;
+}
+@keyframes blink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  95% {
+    transform: scaleY(0.1);
+  }
+}
+.zzEar {
+  transform-origin: 50% 100%;
+  transition: transform 0.12s linear;
+}
+.zzTalk {
+  fill: var(--ink, #101b3d);
+  display: none;
+  transform-origin: center;
+}
+.zzSmile,
+.zzFlat {
+  display: none;
+  fill: none;
+  stroke: var(--ink, #101b3d);
+  stroke-width: 4.5;
+  stroke-linecap: round;
+}
+.zzDots {
+  display: none;
+  fill: var(--pen, #2e5bff);
+}
+.zz_idle .zzSmile {
+  display: block;
+}
+.zz_idle .zzEarL {
+  transform: rotate(-8deg);
+}
+.zz_idle .zzEarR {
+  transform: rotate(8deg);
+}
+/* 말할 때: 소리 크기만큼 입이 벌어진다 */
+.zz_ask .zzTalk {
+  display: block;
+  transform: scaleY(calc(0.25 + var(--lv) * 1.05));
+}
+.zz_ask .zzEarL {
+  transform: rotate(-12deg);
+}
+.zz_ask .zzEarR {
+  transform: rotate(12deg);
+}
+/* 들을 때: 학생 목소리 크기만큼 귀가 선다 */
+.zz_listen .zzSmile {
+  display: block;
+}
+.zz_listen .zzEarL {
+  transform: rotate(calc(-9deg + var(--lv) * 11deg)) scaleY(calc(0.94 + var(--lv) * 0.2));
+}
+.zz_listen .zzEarR {
+  transform: rotate(calc(9deg - var(--lv) * 11deg)) scaleY(calc(0.94 + var(--lv) * 0.2));
+}
+.zz_think .zzFlat,
+.zz_think .zzDots {
+  display: block;
+}
+.zz_think .zzEarL {
+  transform: rotate(-6deg);
+}
+.zz_think .zzEarR {
+  transform: rotate(58deg) scaleY(0.92);
+}
+.zz_think .zzPupil {
+  transform: translate(4px, -5px);
+}
+.zz_think .zzDots circle {
+  animation: dot 1.2s infinite;
+}
+.zz_think .zzDots circle:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.zz_think .zzDots circle:nth-child(3) {
+  animation-delay: 0.3s;
+}
+@keyframes dot {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.45;
+  }
+  30% {
+    transform: translateY(-5px);
+    opacity: 1;
+  }
+}
+.zzPen {
+  transform-origin: 0 50%;
+}
+.zzWriting .zzPen {
+  animation: scribble 0.32s infinite;
+}
+.zzWriting .zzPupil {
+  transform: translate(-4px, 4px);
+}
+@keyframes scribble {
+  25% {
+    transform: translate(-3px, 2px) rotate(-4deg);
+  }
+  50% {
+    transform: translate(2px, -1px) rotate(3deg);
+  }
+  75% {
+    transform: translate(-2px, 1px) rotate(-2deg);
+  }
+}

@@ -1,0 +1,377 @@
+/* 응시 영상 재생기. 색은 global.css의 토큰만 쓴다. 배치는 화면 폭이 아니라 패널 폭으로 정한다. */
+.place {
+  min-width: 0;
+}
+/* 넓은 화면: 종이가 있던 자리(왼쪽 칸)를 그대로 채운다. 오른쪽 문답 칸은 움직이지 않는다. */
+.over {
+  min-height: 0;
+  height: 100%;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  padding: 30px;
+  background: var(--desk);
+}
+.player {
+  container-type: inline-size;
+  background: #fff;
+  border-radius: var(--r-card);
+  box-shadow: var(--shadow-card);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.over .player {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 22px;
+}
+.player:focus-visible {
+  outline-offset: 0;
+  border-radius: var(--r-card);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 40px;
+}
+.head h2 {
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-right: auto;
+}
+.close {
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 12px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--gray-600);
+}
+.close:hover {
+  color: var(--text);
+  background: var(--gray-50);
+}
+
+.seg {
+  display: inline-flex;
+  background: var(--gray-50);
+  border-radius: 12px;
+  padding: 3px;
+}
+.seg button {
+  height: 34px;
+  min-width: 46px;
+  padding: 0 12px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--gray-600);
+  font-variant-numeric: tabular-nums;
+}
+.seg button[aria-pressed="true"] {
+  background: #fff;
+  color: var(--text);
+  box-shadow: 0 1px 3px rgba(24, 32, 44, 0.12);
+}
+
+/* 좁으면 영상 위·목록 아래, 넓으면 왼쪽 영상·오른쪽 목록 */
+.body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+.screen {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+/* 영상 자리는 처음부터 같은 크기로 잡아 둔다(불러오는 동안 화면이 출렁이지 않게). */
+.stage {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--code-bg);
+}
+.video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: var(--code-bg);
+}
+.stageNote {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 16px;
+  text-align: center;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: #fff;
+  background: var(--code-bg);
+}
+/* 흰 버튼은 글자색을 따로 정하지 않아 위의 흰 글자를 물려받는다: 어두운 영상 자리에서는 글자색을 다시 정해 준다. */
+.stageNote .retry {
+  color: var(--text);
+}
+.failed {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gray-600);
+}
+
+/* 지점 눈금: 영상 길이에 대한 위치. 흐른 만큼 채워진다. */
+.track {
+  position: relative;
+  height: 24px;
+  margin: 0 8px;
+}
+.track::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 10px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--gray-100);
+}
+.fill {
+  position: absolute;
+  left: 0;
+  top: 10px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--gray-400);
+}
+.tick {
+  position: absolute;
+  top: 0;
+  width: 24px;
+  height: 24px;
+  margin-left: -12px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+.tick:hover i,
+.tick:focus-visible i {
+  transform: scale(1.25);
+}
+.tick i,
+.glyph {
+  display: block;
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--gray-400);
+  transition: transform 0.12s var(--ease);
+}
+/* 모양도 다르게: 질문은 꽉 찬 점, 꼬리질문은 연한 고리, 손으로 답하기는 작은 회색 점, 신호는 주황 세모 */
+:is(.tick, .row)[data-kind="question"] > i {
+  background: var(--blue);
+  box-shadow: 0 0 0 2px #fff;
+}
+:is(.tick, .row)[data-kind="follow_up"] > i {
+  background: var(--blue-100);
+  box-shadow: inset 0 0 0 1.5px var(--blue), 0 0 0 2px #fff;
+}
+:is(.tick, .row)[data-kind="tap"] > i {
+  width: 7px;
+  height: 7px;
+  box-shadow: 0 0 0 2px #fff;
+}
+:is(.tick, .row)[data-kind="signal"] > i {
+  width: 13px;
+  height: 12px;
+  border-radius: 0;
+  background: var(--part);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+:is(.tick, .row)[data-kind="complete"] > i {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+}
+.tick[data-kind="signal"] {
+  z-index: 1;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 40px;
+}
+.keys {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--gray-600);
+}
+.keys kbd:not(:first-child) {
+  margin-left: 6px;
+}
+.keys kbd + kbd {
+  margin-left: 0;
+}
+@media (hover: none) {
+  .keys {
+    display: none;
+  }
+}
+
+.side {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.miss {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gray-600);
+  background: var(--gray-50);
+  border-radius: 10px;
+  padding: 8px 12px;
+}
+.list {
+  list-style: none;
+  max-height: 264px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  position: relative;
+}
+.row {
+  width: 100%;
+  min-height: 44px;
+  display: grid;
+  grid-template-columns: 44px 14px minmax(0, 1fr);
+  align-items: start;
+  column-gap: 8px;
+  padding: 11px 10px;
+  border-radius: 10px;
+  text-align: left;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+.row:hover:not(:disabled) {
+  background: var(--gray-50);
+}
+.row:focus-visible {
+  outline-offset: -3px;
+}
+.row .glyph {
+  justify-self: center;
+  margin-top: 5px;
+}
+.row[data-kind="signal"] .glyph {
+  margin-top: 4px;
+}
+.time {
+  font-weight: 700;
+  color: var(--gray-600);
+  font-variant-numeric: tabular-nums;
+}
+.what {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.what b {
+  font-weight: 700;
+}
+.what small {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--gray-600);
+}
+.row[aria-current="true"] {
+  background: var(--blue-50);
+  box-shadow: inset 3px 0 0 var(--blue);
+}
+.row[aria-current="true"] .time {
+  color: var(--blue-600);
+}
+/* 녹화가 그 시점에 없었던 지점 */
+.rowOff {
+  opacity: 0.45;
+}
+.row:disabled {
+  cursor: default;
+}
+
+.foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  min-height: 36px;
+  border-top: 1px solid var(--gray-100);
+  padding-top: 12px;
+  font-size: 12.5px;
+  color: var(--gray-600);
+}
+.foot p[role="alert"] {
+  font-weight: 700;
+  color: var(--text);
+}
+.footActions {
+  display: flex;
+  gap: 4px;
+  margin-left: auto;
+}
+.quiet,
+.danger {
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 10px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--gray-600);
+}
+.quiet:hover:not(:disabled) {
+  color: var(--text);
+  background: var(--gray-50);
+}
+.danger {
+  color: var(--no);
+  background: var(--no-50);
+}
+.quiet:disabled,
+.danger:disabled {
+  opacity: 0.6;
+}
+
+@container (min-width: 660px) {
+  .body {
+    grid-template-columns: minmax(0, 1.55fr) minmax(230px, 1fr);
+    gap: 18px;
+  }
+  .list {
+    max-height: none;
+    position: absolute;
+    inset: 0;
+  }
+  /* 목록은 영상 칸의 높이를 넘지 않고 안에서 굴린다 */
+  .side {
+    position: relative;
+    min-height: 240px;
+  }
+}
