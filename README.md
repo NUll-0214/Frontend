@@ -24,6 +24,7 @@ uv run uvicorn app.main:app --port 8000 --reload --reload-dir app
 
 ```bash
 cd Frontend
+corepack enable pnpm   # 처음 한 번. package.json의 packageManager(pnpm@10.18.3)를 그대로 쓴다
 pnpm install
 pnpm dev --port 5173
 ```
