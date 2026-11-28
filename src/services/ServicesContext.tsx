@@ -1,6 +1,7 @@
 import { createContext, useContext, type ReactNode } from "react";
 import type { ExplainApi } from "./api/ExplainApi";
 import { HttpExplainApi } from "./api/HttpExplainApi";
+import { HandoverApi } from "./api/HandoverApi";
 import {
   MediaRecorderAudioRecorder,
   MediaRecorderChunkRecorder,
@@ -19,6 +20,7 @@ import { HtmlAudioQuestionSpeaker, SILENT_QUESTION_SPEAKER, type QuestionSpeaker
 /** 조립 루트. 화면은 이 인터페이스만 알고, 구체 구현은 여기서 한 번만 고른다. */
 export interface Services {
   api: ExplainApi;
+  handoverApi: HandoverApi;
   media: {
     openMicrophone(): Promise<MediaStream>;
     createRecorder(stream: MediaStream): AudioRecorder;
@@ -40,8 +42,10 @@ export interface Services {
 
 export function createBrowserServices(): Services {
   const api = new HttpExplainApi(import.meta.env.VITE_API_BASE ?? "");
+  const handoverApi = new HandoverApi(import.meta.env.VITE_API_BASE ?? "");
   return {
     api,
+    handoverApi,
     media: {
       openMicrophone,
       createRecorder: (s) => new MediaRecorderAudioRecorder(s),
@@ -76,6 +80,10 @@ export function useServices(): Services {
 
 export function useApi() {
   return useServices().api;
+}
+
+export function useHandoverApi() {
+  return useServices().handoverApi;
 }
 
 /** 질문을 읽어 주는 소리. 조립에 없으면(테스트 등) 아무 소리도 내지 않는 것을 준다 — 화면은 글로만 진행한다. */

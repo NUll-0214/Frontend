@@ -808,3 +808,229 @@ export interface ProfessorProfile {
   professor_name: string;
   semester: string;
 }
+
+// ── 넘겨줘 (§8) ────────────────────────────────────────
+
+export type HandoverPhase = "setup" | "interview" | "review" | "preview" | "moved";
+export type HandoverTaskSource = "document" | "manual";
+export type HandoverTaskStatus = "pending" | "answered" | "skipped" | "not_applicable";
+export type HandoverQuestionKind =
+  | "exception"
+  | "people"
+  | "schedule"
+  | "mistake"
+  | "practice"
+  | "reask"
+  | "successor";
+export type HandoverDocumentKind =
+  | "duty_table"
+  | "manual"
+  | "previous_handover"
+  | "memo_list"
+  | "complaint_log"
+  | "law"
+  | "other";
+
+export interface HandoverDocument {
+  id: string;
+  name: string;
+  kind: HandoverDocumentKind;
+  pages: number;
+  status: "ready" | "failed";
+}
+
+export interface HandoverTask {
+  id: string;
+  name: string;
+  order: number;
+  source: HandoverTaskSource;
+  progress: number;
+}
+
+export interface HandoverPlan {
+  questions_per_day: number;
+  suggested_per_day: number;
+  total_questions: number;
+  answered: number;
+  days: number;
+  finish_date: string;
+}
+
+export interface Handover {
+  id: string;
+  title: string;
+  owner_name: string;
+  departure_date: string;
+  complete_by: string;
+  today: string;
+  day_index: number;
+  phase: HandoverPhase;
+  demo: boolean;
+  documents: HandoverDocument[];
+  tasks_status: "ready" | "failed";
+  tasks: HandoverTask[];
+  plan: HandoverPlan;
+  progress: number;
+  owner_token: string | null;
+  successor_token: string | null;
+  successor_url: string | null;
+  created_at: string;
+}
+
+/** §8-4 앵커: §4 RegionAnchor에 document_id를 더한 것. 없으면 null. */
+export interface HandoverAnchor {
+  kind: "region";
+  document_id: string;
+  page: number;
+  block: number;
+  region_kind: RegionKind;
+  box: Box;
+  label: string;
+  excerpt: string;
+}
+
+export type HandoverTurnKind = "main" | "follow_up";
+
+export interface HandoverTurn {
+  id: string;
+  kind: HandoverTurnKind;
+  prompt: string;
+  /** 꼬리질문이 인용한 직전 답의 표현. null이면 없음. */
+  quote: string | null;
+  status: "pending" | "answered";
+  transcript: string | null;
+  speech_url: string | null;
+}
+
+export interface HandoverQuestion {
+  id: string;
+  task_id: string;
+  task_name: string;
+  kind: HandoverQuestionKind;
+  status: HandoverTaskStatus;
+  scheduled_date: string;
+  anchor: HandoverAnchor | null;
+  turns: HandoverTurn[];
+}
+
+export interface Today {
+  today: string;
+  day_index: number;
+  estimated_minutes: number;
+  done: number;
+  total: number;
+  questions: HandoverQuestion[];
+}
+
+/** §8-4 답하기 응답 */
+export interface HandoverAnswerResult {
+  question_id: string;
+  turn_id: string;
+  answer_id: string;
+  transcript: string;
+  masked: boolean;
+  pii_check: boolean;
+  next_turn: HandoverTurn | null;
+  question_done: boolean;
+  document_changes: {
+    task_id: string;
+    added: string[];
+    updated: string[];
+    dropped: number;
+    raw: number;
+  } | null;
+  progress: number;
+}
+
+/** §8-5 인수인계서 — 문장 하나의 근거 */
+export interface SentenceBasis {
+  answer_id: string;
+  question_id: string;
+  turn_id: string;
+  quote: string;
+  start_ms: number | null;
+  end_ms: number | null;
+}
+
+export interface HandoverSentence {
+  id: string;
+  text: string;
+  basis: SentenceBasis[];
+  edited: boolean;
+  original_text: string | null;
+  raw: boolean;
+  masked: boolean;
+  pii_check: boolean;
+  changed_after_approval: boolean;
+  added_on: string;
+  is_new_today: boolean;
+}
+
+export interface HandoverSection {
+  procedure: HandoverSentence[];
+  exceptions: HandoverSentence[];
+  people: HandoverSentence[];
+  schedule: HandoverSentence[];
+  mistakes: HandoverSentence[];
+}
+
+export interface HandoverTaskDocument {
+  task_id: string;
+  name: string;
+  progress: number;
+  sections: HandoverSection;
+  gaps: Array<keyof HandoverSection>;
+}
+
+export interface ApprovalNotes {
+  gaps: number;
+  raw_sentences: number;
+  pii_check_sentences: number;
+  audio_pii_notice: boolean;
+}
+
+export interface HandoverDocumentBody {
+  handover_id: string;
+  today: string;
+  progress: number;
+  approved_at: string | null;
+  approval_notes: ApprovalNotes;
+  tasks: HandoverTaskDocument[];
+}
+
+/** §8-7 후임자용 인수인계서 (approval_notes·original_text 없음) */
+export interface SuccessorDocumentBody {
+  handover_id: string;
+  today: string;
+  progress: number;
+  approved_at: string | null;
+  tasks: HandoverTaskDocument[];
+}
+
+/** §8-7 후임자 물어보기 — 근거가 있을 때 */
+export interface SuccessorAnswered {
+  status: "answered";
+  answer: string;
+  sentences: string[];
+  basis: Array<{ answer_id: string; quote: string; start_ms: number | null; end_ms: number | null }>;
+  forwarded_question_id: null;
+}
+
+/** §8-7 후임자 물어보기 — 근거가 없어 전임자에게 넘길 때 */
+export interface SuccessorForwarded {
+  status: "forwarded";
+  answer: null;
+  sentences: [];
+  basis: [];
+  forwarded_question_id: string;
+}
+
+export type SuccessorAskResult = SuccessorAnswered | SuccessorForwarded;
+
+/** §8-7 내가 넘긴 질문 */
+export interface AskedQuestion {
+  question_id: string;
+  question: string;
+  status: "pending" | "answered";
+  asked_at: string;
+}

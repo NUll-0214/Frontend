@@ -69,8 +69,8 @@ export interface AppShellTest {
   seeding?: boolean;
   /** 채우지 못했을 때의 한 문장. */
   error?: string | null;
-  /** 학생 입장으로 응시해 보는 주소. 새 탭으로 연다. */
-  startHref: string;
+  /** 학생 입장으로 응시해 보는 주소. 새 탭으로 연다. null이면 항목을 숨긴다. */
+  startHref?: string | null;
   /** 과제 없이 해 본 응시가 있으면 그 수와 보러 가는 주소. */
   tried?: { count: number; href: string } | null;
 }
@@ -733,10 +733,12 @@ function TestMenu({ test, inDrawer = false, onGo }: { test: AppShellTest; inDraw
           <span className={s.optionLabel}>{test.seeding ? "채우는 중…" : "예시 데이터 채우기"}</span>
         </button>
         {/* 학생이 보는 화면이라 교수 화면 자리를 차지하지 않게 새 탭으로 내보낸다. 보던 화면은 그대로 남는다. */}
-        <Link to={test.startHref} target="_blank" rel="noopener noreferrer" className={s.option} onClick={go}>
-          <span className={s.optionLabel}>학생 입장으로 응시해 보기</span>
-          <span className={s.optionCount}>새 탭</span>
-        </Link>
+        {test.startHref && (
+          <Link to={test.startHref} target="_blank" rel="noopener noreferrer" className={s.option} onClick={go}>
+            <span className={s.optionLabel}>학생 입장으로 응시해 보기</span>
+            <span className={s.optionCount}>새 탭</span>
+          </Link>
+        )}
         {test.tried && test.tried.count > 0 && (
           <Link to={test.tried.href} className={s.option} onClick={go}>
             <span className={s.optionLabel}>해 본 응시 보기</span>

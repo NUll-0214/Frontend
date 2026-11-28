@@ -162,8 +162,8 @@ export function ProfShell() {
     onSeed: () => seed.mutate(),
     seeding: seed.isPending,
     error: seed.isError ? "예시 데이터를 채우지 못했어요. 서버가 켜져 있는지 확인한 뒤 다시 눌러 주세요." : null,
-    startHref: "/new",
-    tried: tried > 0 ? { count: tried, href: "/sessions" } : null,
+    startHref: null,
+    tried: null,
   };
 
   return (
