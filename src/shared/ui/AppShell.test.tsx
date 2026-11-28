@@ -461,7 +461,7 @@ describe("AppShell 레일(접힌 사이드바)", () => {
     expect(panel).not.toHaveAttribute("inert");
     expect(side()).toHaveAttribute("data-open");
     // 펼친 판의 맨 위 로고는 평소처럼 현황으로 가는 링크다
-    expect(within(panel).getByRole("link", { name: /설명해봐/ })).toHaveAttribute("href", "/");
+    expect(within(panel).getByRole("link", { name: /넘겨줘/ })).toHaveAttribute("href", "/");
 
     await userEvent.keyboard("{Escape}");
     expect(button).toHaveAttribute("aria-expanded", "false");
@@ -629,8 +629,8 @@ describe("AppShell 헤더 — 화면이 채우는 자리", () => {
     const next = header.getByRole("button", { name: "다음 학생" });
     expect(next.compareDocumentPosition(header.getByRole("button", { name: "테스트" })) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     // 로고는 사이드바의 것 하나뿐이다(넓은 화면).
-    expect(screen.getAllByRole("link", { name: /설명해봐/ })).toHaveLength(1);
-    expect(within(side()).getByRole("link", { name: /설명해봐/ })).toBeInTheDocument();
+    expect(screen.getAllByRole("link", { name: /넘겨줘/ })).toHaveLength(1);
+    expect(within(side()).getByRole("link", { name: /넘겨줘/ })).toBeInTheDocument();
     // 본문에는 윗줄 자리(빈칸)만 남는다.
     expect(document.querySelector("[data-shell-spacer]")).not.toBeNull();
   });
@@ -642,7 +642,7 @@ describe("AppShell 헤더 — 화면이 채우는 자리", () => {
       </MemoryRouter>,
     );
     const header = within(screen.getByRole("banner"));
-    expect(header.getByText("설명해봐")).toBeInTheDocument();
+    expect(header.getByText("넘겨줘")).toBeInTheDocument();
     expect(header.getByText("모든 응시")).toBeInTheDocument();
     expect(header.getByRole("button", { name: "다음 학생" })).toBeInTheDocument();
     expect(document.querySelector("[data-shell-spacer]")).toBeNull();
@@ -678,7 +678,7 @@ describe("AppShell 헤더 — 화면이 채우는 자리", () => {
     renderShell();
     const header = within(screen.getByRole("banner"));
     expect(header.getByRole("button", { name: "메뉴" })).toBeInTheDocument();
-    expect(header.getByRole("link", { name: /설명해봐/ })).toHaveAttribute("href", "/");
+    expect(header.getByRole("link", { name: /넘겨줘/ })).toHaveAttribute("href", "/");
     expect(screen.queryByRole("button", { name: "테스트" })).toBeNull();
     await userEvent.click(header.getByRole("button", { name: "메뉴" }));
     expect(within(screen.getByRole("dialog", { name: "메뉴" })).getByRole("button", { name: "테스트" })).toBeInTheDocument();
@@ -856,7 +856,7 @@ describe("AppShell 좁은 화면 서랍", () => {
     await userEvent.click(screen.getByRole("button", { name: "메뉴" }));
     const dialog = screen.getByRole("dialog", { name: "메뉴" });
     // 서랍의 첫 칸은 로고, 끝 칸은 맨 아래 교수 줄의 "로그아웃"
-    const first = within(dialog).getByRole("link", { name: /설명해봐/ });
+    const first = within(dialog).getByRole("link", { name: /넘겨줘/ });
     const last = within(dialog).getByRole("button", { name: "로그아웃" });
     last.focus();
     await userEvent.tab();

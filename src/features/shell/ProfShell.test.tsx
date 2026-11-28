@@ -139,7 +139,7 @@ describe("ProfShell — 교수 화면이 모두 같은 틀을 쓴다", () => {
   it("학생 화면은 틀 밖이라 사이드바가 없고 자기 윗줄을 그린다", () => {
     renderAt("/a/a1");
     expect(screen.queryByRole("complementary", { name: "메뉴" })).toBeNull();
-    expect(within(screen.getByRole("banner")).getByText("설명해봐")).toBeInTheDocument();
+    expect(within(screen.getByRole("banner")).getByText("넘겨줘")).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "테스트" })).toBeNull();
   });
 
@@ -244,7 +244,7 @@ describe("ProfShell — 뒤로 가기", () => {
   const backLinks = () =>
     within(screen.getByRole("banner"))
       .getAllByRole("link")
-      .filter((a) => !a.textContent?.includes("설명해봐"));
+      .filter((a) => !a.textContent?.includes("넘겨줘"));
   const back = () => backLinks()[0] as HTMLElement;
 
   it("현황과 과제 화면에는 없다", async () => {

@@ -42,20 +42,20 @@ describe("LogoLockup", () => {
     expect(container.querySelectorAll("img, image")).toHaveLength(0);
   });
 
-  it("이름은 글자로 남는다: 읽히는 말이 '설명해봐'다", () => {
+  it("이름은 글자로 남는다: 읽히는 말이 '넘겨줘'다", () => {
     const { container } = render(
       <a href="/">
         <LogoLockup />
       </a>,
     );
-    expect(container.textContent).toBe("설명해봐");
+    expect(container.textContent).toBe("넘겨줘");
   });
 
   it("높이를 주면 원본 비율대로 폭이 정해진다", () => {
     const svg = render(<LogoLockup height={30} />).container.querySelector("svg")!;
     expect(svg.getAttribute("height")).toBe("30");
-    expect(svg.getAttribute("width")).toBe("108.7");
-    expect(svg.getAttribute("viewBox")).toBe("28 28 434.6 120");
+    expect(svg.getAttribute("width")).toBe("89.1");
+    expect(svg.getAttribute("viewBox")).toBe("28 28 356.3 120");
   });
 
   it("글자 도안은 글자색을 따른다", () => {
